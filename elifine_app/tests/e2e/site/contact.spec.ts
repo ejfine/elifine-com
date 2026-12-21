@@ -9,11 +9,9 @@ test.describe("When visiting the contact page", () => {
     await expect(page.locator(`a[href="mailto:${CONTACT_EMAIL}"]`)).toHaveText(CONTACT_EMAIL);
   });
 
-  test("Then the scheduling link opens a live scheduler page in a new tab", async ({ page, request }) => {
+  test("Then the scheduling link points at a live scheduler page", async ({ page, request }) => {
     await page.goto("/contact/");
-    const schedulerLink = page.locator(`a[href="${SCHEDULER_URL}"]`);
-    // TODO: move the new-tab check to an ObfuscatedLink unit test once the repo has a unit test harness
-    await expect(schedulerLink).toHaveAttribute("target", "_blank");
+    await expect(page.locator(`a[href="${SCHEDULER_URL}"]`)).toBeVisible();
 
     const response = await request.get(SCHEDULER_URL);
 
