@@ -53,6 +53,10 @@
   </div>
 </template>
 
+<script setup lang="ts">
+useSeoMeta({ title: "About" });
+</script>
+
 <style>
 /* Optional: Add global styles or modify TailwindCSS styles */
 </style>

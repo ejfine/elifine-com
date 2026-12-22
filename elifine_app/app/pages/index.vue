@@ -11,3 +11,7 @@
     </p>
   </div>
 </template>
+
+<script setup lang="ts">
+useSeoMeta({ title: "Laboratory Automation, Software & Informatics Consulting" });
+</script>
