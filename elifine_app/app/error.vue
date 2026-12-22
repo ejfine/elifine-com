@@ -4,7 +4,7 @@
     <UMain>
       <UContainer>
         <UPage>
-          <UError :error="error" />
+          <UError as="div" :error="error" />
         </UPage>
       </UContainer>
     </UMain>
