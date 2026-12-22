@@ -10,6 +10,8 @@
 <script setup lang="ts">
 const colorMode = useColorMode();
 
+useHead({ htmlAttrs: { lang: "en" } });
+
 useSeoMeta({
   titleTemplate: "%s - Eli Fine",
   // colors a phone browser's own bar; keep these equal to the page background in each mode (white and slate-900)
