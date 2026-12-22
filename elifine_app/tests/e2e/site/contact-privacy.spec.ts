@@ -6,6 +6,8 @@ import { deployedBaseUrl } from "../target";
 import { CONTACT_EMAIL, SCHEDULER_LINK } from "./contact-details";
 import { PAGE_ROUTES } from "./routes";
 
+// TODO: when a leak is found, the failure message prints the leaked email address or scheduler link into the CI log of
+// this public repository; report which detail leaked instead of its value.
 const FORBIDDEN_IN_PAGE_SOURCE = [CONTACT_EMAIL, SCHEDULER_LINK];
 
 const localBuildDir = fileURLToPath(new URL("../../../.output/public", import.meta.url));

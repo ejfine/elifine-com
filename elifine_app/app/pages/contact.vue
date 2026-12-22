@@ -3,6 +3,6 @@
     <p>If you're interested in my work or have any questions, feel free to reach out via email:</p>
     <ObfuscatedLink kind="email" variant="link" copyable />
     <p>or book a time to talk:</p>
-    <ObfuscatedLink kind="calendly" icon="i-lucide-calendar" />
+    <ObfuscatedLink kind="scheduler" icon="i-lucide-calendar" />
   </div>
 </template>
