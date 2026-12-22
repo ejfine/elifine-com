@@ -25,6 +25,7 @@ export default defineAppConfig({
     },
   },
   footer: {
+    credits: "© Eli Fine",
     colorMode: false,
     links: [
       {
