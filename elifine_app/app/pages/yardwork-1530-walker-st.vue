@@ -70,6 +70,8 @@ definePageMeta({
   layout: "yard",
 });
 
+useSeoMeta({ title: "Yardwork for 1530 Walker St" });
+
 const yardSections = [
   { title: "Front Yard", image: frontYard },
   { title: "Side Yard", image: sideYard },

@@ -31,6 +31,10 @@
   </div>
 </template>
 
+<script setup lang="ts">
+useSeoMeta({ title: "Open Source Tools" });
+</script>
+
 <script lang="ts">
 export default {
   data() {

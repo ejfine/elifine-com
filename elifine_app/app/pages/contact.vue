@@ -6,3 +6,7 @@
     <ObfuscatedLink kind="scheduler" icon="i-lucide-calendar" />
   </div>
 </template>
+
+<script setup lang="ts">
+useSeoMeta({ title: "Contact" });
+</script>
