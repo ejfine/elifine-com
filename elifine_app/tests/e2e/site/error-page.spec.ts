@@ -9,16 +9,19 @@ test("When visiting an address that does not exist, Then the site's header is st
   await expect(page.getByTestId("header-nav")).toBeVisible();
 });
 
-test("Given a phone-sized screen, When visiting an address that is too long for one line and has nowhere to break, Then the page does not scroll sideways", async ({
-  page,
-}) => {
+test.describe("Given a small phone screen", () => {
   const phone = { width: 375, height: 667 };
-  // at the heading's size, even 100 of the narrowest letter are wider than the phone
-  const address = faker.string.alpha(100);
-  await page.setViewportSize(phone);
+  test.use({ viewport: phone });
 
-  await page.goto(`/${address}/`);
+  test("When visiting an address that is too long for one line and has nowhere to break, Then the page does not scroll sideways", async ({
+    page,
+  }) => {
+    // at the heading's size, even 100 of the narrowest letter are wider than the phone
+    const address = faker.string.alpha(100);
 
-  await expect(page.getByText(address)).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(phone.width);
+    await page.goto(`/${address}/`);
+
+    await expect(page.getByText(address)).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(phone.width);
+  });
 });
