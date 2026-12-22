@@ -31,7 +31,6 @@ export default defineNuxtConfig({
     routes: ["/"],
     crawlLinks: true,
   },
-  experimental: { appManifest: false }, // https://github.com/nuxt/nuxt/issues/30461#issuecomment-2572616714
   nitro: {
     esbuild: {
       options: {
