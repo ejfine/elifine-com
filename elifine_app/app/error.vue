@@ -4,7 +4,7 @@
     <UMain>
       <UContainer>
         <UPage>
-          <UError as="div" :error="error" />
+          <UError as="div" class="wrap-anywhere" :error="error" />
         </UPage>
       </UContainer>
     </UMain>
