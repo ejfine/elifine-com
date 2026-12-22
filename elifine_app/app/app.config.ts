@@ -25,7 +25,6 @@ export default defineAppConfig({
     },
   },
   footer: {
-    credits: `© ${new Date().getFullYear()} Eli Fine`,
     colorMode: false,
     links: [
       {

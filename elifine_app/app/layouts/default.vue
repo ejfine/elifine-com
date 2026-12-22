@@ -5,6 +5,7 @@
       <UMain class="py-10">
         <slot />
       </UMain>
+      <AppFooter />
     </UContainer>
   </div>
 </template>
