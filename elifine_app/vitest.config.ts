@@ -27,6 +27,9 @@ const unitNuxtProject = await defineVitestProject({
     name: "unit-nuxt",
     include: ["tests/unit/**/*.nuxt.spec.ts"],
     setupFiles: [fakerSetupPath, autoUnmountSetupPath],
+    // Before any test, @nuxt/test-utils starts the app in a beforeAll hook, which compiles and mounts the home page
+    // whatever the spec covers. That alone can take longer than Vitest's default of 10 seconds.
+    hookTimeout: 60000,
   },
 });
 
