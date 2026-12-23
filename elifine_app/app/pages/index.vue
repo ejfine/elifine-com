@@ -1,17 +1,45 @@
 <template>
-  <div class="flex flex-col items-center justify-center p-4">
-    <!-- Header with enhanced typography and spacing -->
-    <h1 class="text-4xl font-bold mb-6">Welcome</h1>
-
-    <!-- Main content wrapped in a paragraph for better semantics and centered text -->
-    <p class="text-center text-lg max-w-2xl">
-      Eli Fine provides boutique customized solutions for clients engaged in robotic automation, genomics, gene therapy,
-      and genome engineering. He also creates custom software solutions to improve operational efficiency by automating
-      routine tasks.
-    </p>
-  </div>
+  <UPageHero
+    v-if="page"
+    data-testid="home-hero"
+    :description="page.description"
+    :ui="{ headline: 'flex justify-center', links: 'flex-col items-center' }"
+  >
+    <template #headline>
+      <UColorModeAvatar
+        class="size-18 ring ring-default ring-offset-3 ring-offset-(--ui-bg)"
+        :light="global.picture.light"
+        :dark="global.picture.dark"
+        :alt="global.picture.alt"
+      />
+    </template>
+    <template #title>
+      <MDC :value="page.title" tag="span" unwrap="p" />
+    </template>
+    <template #links>
+      <div class="flex flex-wrap justify-center gap-2">
+        <ObfuscatedLink kind="scheduler" label="Book a call" />
+        <ObfuscatedLink kind="email" label="Email me" />
+      </div>
+      <div class="flex flex-wrap justify-center gap-4">
+        <UButton v-for="link of footer.links" :key="link.to" color="neutral" variant="ghost" v-bind="link" />
+      </div>
+    </template>
+  </UPageHero>
 </template>
 
 <script setup lang="ts">
-useSeoMeta({ title: "Laboratory Automation, Software & Informatics Consulting" });
+const { footer, global } = useAppConfig();
+const { data: page } = await useAsyncData("index", () => queryCollection("index").first());
+
+if (!page.value) {
+  throw createError({
+    status: 500,
+    statusText: "This page couldn't be loaded",
+    message: "Check your connection, then reload the page.",
+    fatal: true,
+  });
+}
+
+useSeoMeta({ title: page.value.seo.title, description: page.value.seo.description });
 </script>
