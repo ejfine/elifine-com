@@ -1,4 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
+import { waitForPageSettled } from "../helpers/page-settled";
 import { CONTACT_EMAIL, SCHEDULER_URL } from "./contact-details";
 
 function namesAndAddresses(links: Locator): Promise<string[]> {
@@ -44,5 +45,25 @@ test.describe("When visiting the home page", () => {
     const heroLinks = await namesAndAddresses(hero.getByRole("link"));
 
     expect(footerLinks.filter((footerLink) => !heroLinks.includes(footerLink))).toEqual([]);
+  });
+});
+
+test.describe("Given a visitor on another page, and the home page's content can't be downloaded", () => {
+  test("When following the header's link to the home page, Then the error page shows, under a title that doesn't blame the address", async ({
+    page,
+  }) => {
+    await page.route(/_payload\.json/, (route) => route.abort());
+    // without a page's saved data, Nuxt Content looks its content up in a database it runs in the browser
+    await page.route(/\.wasm$/, (route) => route.abort());
+    // any page but the home page would do
+    await page.goto("/about/");
+    // before the page settles, the link would load the home page from scratch, which has its content built in
+    await waitForPageSettled({ page });
+
+    await page.getByTestId("header-nav").getByRole("link", { name: "Home" }).click();
+
+    await expect(page.getByTestId("site-error")).toBeVisible();
+    await expect(page).toHaveTitle(/\S - Eli Fine$/);
+    await expect(page).not.toHaveTitle(/not found/i);
   });
 });

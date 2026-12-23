@@ -32,5 +32,14 @@
 const { footer, global } = useAppConfig();
 const { data: page } = await useAsyncData("index", () => queryCollection("index").first());
 
-useSeoMeta({ title: page.value?.seo.title, description: page.value?.seo.description });
+if (!page.value) {
+  throw createError({
+    status: 500,
+    statusText: "This page couldn't be loaded",
+    message: "Check your connection, then reload the page.",
+    fatal: true,
+  });
+}
+
+useSeoMeta({ title: page.value.seo.title, description: page.value.seo.description });
 </script>
