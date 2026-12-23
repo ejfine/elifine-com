@@ -1,8 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { deployedBaseUrl } from "../target";
+import { PRODUCTION_HOST } from "./routes";
 
-test.describe("Given the suite is running against a deployed site", () => {
-  test.skip(deployedBaseUrl === undefined, "CloudFront compresses the files, and the local static server doesn't");
+test.describe("Given the suite is running against production", () => {
+  test.skip(
+    deployedBaseUrl === undefined || new URL(deployedBaseUrl).host !== PRODUCTION_HOST,
+    "CloudFront compresses the files, and only production is known to be behind it",
+  );
 
   // Not every script is expected to be compressed: CloudFront leaves files under 1,000 bytes as they are, and can skip
   // a larger one when an edge location is busy.
