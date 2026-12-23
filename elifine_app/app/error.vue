@@ -4,7 +4,7 @@
     <UMain>
       <UContainer>
         <UPage>
-          <UError as="div" class="wrap-anywhere" :error="error" />
+          <UError as="div" data-testid="site-error" class="wrap-anywhere" :error="error" />
         </UPage>
       </UContainer>
     </UMain>
@@ -15,9 +15,9 @@
 <script setup lang="ts">
 import type { NuxtError } from "#app";
 
-defineProps<{ error: NuxtError }>();
+const { error } = defineProps<{ error: NuxtError }>();
 
 useHead({ htmlAttrs: { lang: "en" } });
 
-useSeoMeta({ title: "Page not found - Eli Fine" });
+useSeoMeta({ title: () => `${error.status === 404 ? "Page not found" : "Something went wrong"} - Eli Fine` });
 </script>
