@@ -32,5 +32,5 @@
 const { footer, global } = useAppConfig();
 const { data: page } = await useAsyncData("index", () => queryCollection("index").first());
 
-useSeoMeta({ title: page.value?.seo.title });
+useSeoMeta({ title: page.value?.seo.title, description: page.value?.seo.description });
 </script>

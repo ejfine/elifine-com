@@ -7,7 +7,7 @@ function namesAndAddresses(links: Locator): Promise<string[]> {
   );
 }
 
-test("When visiting the home page, Then the hero shows Eli's headshot and a heading that matches the tab title, and links to the scheduler, a new email and everything the footer links to", async ({
+test("When visiting the home page, Then the page has a description for search engines, and the hero shows Eli's headshot and a heading that matches the tab title, and links to the scheduler, a new email and everything the footer links to", async ({
   page,
 }) => {
   await page.goto("/");
@@ -18,6 +18,7 @@ test("When visiting the home page, Then the hero shows Eli's headshot and a head
   const callLink = hero.getByRole("link", { name: "Book a call" });
   const emailLink = hero.getByRole("link", { name: "Email me" });
 
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /\S/);
   await expect(headshot).toBeVisible();
   await expect(headshot).not.toHaveJSProperty("naturalWidth", 0);
   await expect(hero.getByRole("heading", { level: 1 })).toHaveText(titleWithoutOwner);
