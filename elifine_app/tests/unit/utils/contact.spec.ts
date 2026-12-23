@@ -7,7 +7,7 @@ function randomContactDetails(): ContactDetails {
 }
 
 describe("contactLink", () => {
-  test("When called with the email kind, Then it is a mailto link labelled with the email address that opens in the same tab", () => {
+  test("When called with the email kind, Then it is a mailto link labeled with the email address that opens in the same tab", () => {
     expect.hasAssertions();
     const details = randomContactDetails();
 

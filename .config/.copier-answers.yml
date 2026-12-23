@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier
-_commit: v0.0.21
+_commit: v0.0.22
 _src_path: gh:LabAutomationAndScreening/copier-nuxt-static-aws.git
 app_domain_name: www.elifine.com
 app_name: elifine
@@ -12,6 +12,7 @@ description: Website
 has_backend: false
 install_claude_cli: true
 is_open_source: true
+measure_python_subprocess_coverage: false
 node_version: 24.22.1
 pnpm_minimum_release_age_exclude: ''
 pull_from_ecr: false
