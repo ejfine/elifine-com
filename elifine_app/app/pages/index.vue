@@ -9,6 +9,11 @@
       and genome engineering. He also creates custom software solutions to improve operational efficiency by automating
       routine tasks.
     </p>
+
+    <div data-testid="home-hero" class="mt-6 flex flex-wrap justify-center gap-4">
+      <ObfuscatedLink kind="scheduler" label="Book a call" />
+      <ObfuscatedLink kind="email" label="Email me" />
+    </div>
   </div>
 </template>
 
