@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-useSeoMeta({ title: "Laboratory Automation, Software & Informatics Consulting" });
-
 const { data: page } = await useAsyncData("index", () => queryCollection("index").first());
+
+useSeoMeta({ title: page.value?.seo.title });
 </script>
