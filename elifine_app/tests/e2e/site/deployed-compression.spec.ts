@@ -16,7 +16,7 @@ test.describe("Given the suite is running against production", () => {
   }) => {
     const homePage = await request.get("/");
     expect(homePage.status()).toBe(StatusCodes.OK);
-    const scriptPaths = [...new Set((await homePage.text()).match(/\/_nuxt\/[\w-]+\.js/g))];
+    const scriptPaths = [...new Set((await homePage.text()).match(/\/_nuxt\/[\w-]+\.js(?![\w-])/g))];
     expect(scriptPaths).not.toEqual([]);
 
     const scripts = await Promise.all(scriptPaths.map(async (scriptPath) => request.get(scriptPath)));
