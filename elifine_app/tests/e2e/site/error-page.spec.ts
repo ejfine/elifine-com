@@ -16,7 +16,7 @@ test("Given no other website can be reached, When visiting an address that does 
   baseURL,
 }) => {
   await page.route(
-    (url) => url.origin !== baseURL,
+    (url) => url.origin !== new URL("/", baseURL).origin,
     async (route) => route.abort(),
   );
 
