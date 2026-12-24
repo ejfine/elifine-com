@@ -54,6 +54,7 @@ export default defineContentConfig({
       schema: z.object({
         title: z.string().nonempty(),
         description: z.string().nonempty(),
+        highlights: z.array(z.string().nonempty()),
         url: z.string().nonempty(),
       }),
     }),

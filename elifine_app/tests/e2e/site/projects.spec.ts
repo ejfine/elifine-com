@@ -17,5 +17,6 @@ test.describe("When visiting the projects page", () => {
     await expect(card).toContainText(
       "I designed, integrated, and programmed a workcell to screen compounds across cells from a cohort of different donors.",
     );
+    await expect(card.getByRole("listitem").filter({ hasText: "16-hour" })).toBeVisible();
   });
 });
