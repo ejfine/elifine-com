@@ -33,7 +33,11 @@ export default defineNuxtConfig({
       sizeLimitKb: 256, // fail the build if far more icons than the site uses get bundled
     },
   },
+  site: {
+    url: "https://www.elifine.com", // sites that preview links need the full address of a page's share image
+  },
   ogImage: {
+    defaults: { height: 630 }, // with the default width of 1200, the shape that LinkedIn and others show uncropped
     zeroRuntime: true, // images are rendered at generate time; the site is static so there is no server to render them on request
   },
   prerender: {

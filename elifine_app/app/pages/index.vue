@@ -43,4 +43,5 @@ if (!page.value) {
 }
 
 useSeoMeta({ title: page.value.seo.title, description: page.value.seo.description });
+defineOgImage("NameCard", { title: page.value.title, description: page.value.credentials });
 </script>

@@ -1,6 +1,6 @@
 <template>
   <UPage v-if="page">
-    <UPageHero data-testid="services-hero" title="Services">
+    <UPageHero data-testid="services-hero" :title="title">
       <template #links>
         <ObfuscatedLink kind="scheduler" label="Book a call" />
         <ObfuscatedLink kind="email" label="Email me" />
@@ -31,7 +31,9 @@
 </template>
 
 <script setup lang="ts">
-useSeoMeta({ title: "Services" });
+const title = "Services";
+useSeoMeta({ title });
+defineOgImage("NameCard", { title });
 
 const { data: page } = await useAsyncData("services", () => queryCollection("services").first());
 
