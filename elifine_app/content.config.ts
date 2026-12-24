@@ -52,6 +52,8 @@ export default defineContentConfig({
       type: "data",
       source: "projects/*.yml",
       schema: z.object({
+        title: z.string().nonempty(),
+        description: z.string().nonempty(),
         url: z.string().nonempty(),
       }),
     }),

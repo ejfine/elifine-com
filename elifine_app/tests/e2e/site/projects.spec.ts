@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("When visiting the projects page", () => {
-  test("Then a project's card links to its video", async ({ page }) => {
+  test("Then a project's card says what the project is and links to its video", async ({ page }) => {
     await page.goto("/projects/");
 
     // any project with a video would do
@@ -10,6 +10,12 @@ test.describe("When visiting the projects page", () => {
     await expect(card.getByTestId("project-link")).toHaveAttribute(
       "href",
       "https://www.youtube.com/watch?v=FbcqWsyUJ6w",
+    );
+    await expect(card.getByRole("heading", { level: 2 })).toHaveText(
+      "Automated Human Cell Manufacturing & Assay System",
+    );
+    await expect(card).toContainText(
+      "I designed, integrated, and programmed a workcell to screen compounds across cells from a cohort of different donors.",
     );
   });
 });

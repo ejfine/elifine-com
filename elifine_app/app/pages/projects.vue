@@ -1,7 +1,15 @@
 <template>
   <UPage>
     <UPageSection>
-      <UPageCard v-for="project in projects" :key="project.stem" :data-testid="`project-card-${project.stem}`">
+      <UPageCard
+        v-for="project in projects"
+        :key="project.stem"
+        :data-testid="`project-card-${project.stem}`"
+        :description="project.description"
+      >
+        <template #title>
+          <h2>{{ project.title }}</h2>
+        </template>
         <template #footer>
           <UButton data-testid="project-link" :to="project.url" label="Watch the video" color="neutral" />
         </template>
