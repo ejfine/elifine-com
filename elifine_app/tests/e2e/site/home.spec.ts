@@ -1,4 +1,4 @@
-import { expect, type Locator, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { StatusCodes } from "http-status-codes";
 import { waitForPageSettled } from "../helpers/page-settled";
 import { CONTACT_EMAIL, SCHEDULER_URL } from "./contact-details";
@@ -6,6 +6,14 @@ import { CONTACT_EMAIL, SCHEDULER_URL } from "./contact-details";
 function namesAndAddresses(links: Locator): Promise<string[]> {
   return links.evaluateAll((elements) =>
     elements.map((element) => `${element.getAttribute("aria-label")}: ${element.getAttribute("href")}`),
+  );
+}
+
+function blankImages(images: Locator): Promise<(string | null)[]> {
+  return images.evaluateAll((elements) =>
+    elements
+      .filter((element) => !(element instanceof HTMLImageElement) || element.naturalWidth === 0)
+      .map((element) => element.getAttribute("src")),
   );
 }
 
@@ -88,15 +96,7 @@ test.describe("When visiting the home page", () => {
 
     await expect(roles).not.toHaveCount(0);
     await expect(logos).toHaveCount(await roles.count());
-    await expect
-      .poll(() =>
-        logos.evaluateAll((elements) =>
-          elements
-            .filter((element) => !(element instanceof HTMLImageElement) || element.naturalWidth === 0)
-            .map((element) => element.getAttribute("src")),
-        ),
-      )
-      .toEqual([]);
+    await expect.poll(() => blankImages(logos)).toEqual([]);
   });
 
   test("Then an employer whose logo is black shows a different version of it in dark mode", async ({ page }) => {
@@ -114,6 +114,106 @@ test.describe("When visiting the home page", () => {
 
     await expect(visibleLogo).not.toHaveAttribute("src", lightModeSource);
   });
+
+  test("Then a testimonial shows the client's words with their name and where they work", async ({ page }) => {
+    await page.goto("/");
+
+    // any client would do
+    const testimonial = page
+      .getByTestId("home-testimonials")
+      .getByTestId("testimonial")
+      .filter({ hasText: "Matthew Porteus" });
+
+    await expect(testimonial).toContainText(
+      "In our collaboration, Eli has been very productive and very rigorous in his work.",
+    );
+    await expect(testimonial).toContainText("Stanford University");
+  });
+
+  test("Then every testimonial shows a photo of the client", async ({ page }) => {
+    await page.goto("/");
+
+    const testimonials = page.getByTestId("home-testimonials").getByTestId("testimonial");
+    const photos = testimonials.getByRole("img");
+
+    await expect(testimonials).not.toHaveCount(0);
+    await expect(photos).toHaveCount(await testimonials.count());
+    await expect.poll(() => blankImages(photos)).toEqual([]);
+  });
+});
+
+test("When picking the last dot under the testimonials, Then the last testimonial takes the place of the first", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const section = page.getByTestId("home-testimonials");
+  const testimonials = section.getByTestId("testimonial");
+  const dots = section.getByRole("tab");
+  await testimonials.first().scrollIntoViewIfNeeded();
+
+  await expect(testimonials.first()).toBeInViewport();
+  await expect(testimonials.last()).not.toBeInViewport();
+  await expect(dots).toHaveCount(await testimonials.count());
+
+  await dots.last().click();
+
+  await expect(testimonials.last()).toBeInViewport();
+  await expect(testimonials.first()).not.toBeInViewport();
+});
+
+test.describe("When leaving the testimonials alone for 15 seconds", () => {
+  async function leaveTestimonialsAlone(page: Page, { reducedMotion }: { reducedMotion: "no-preference" | "reduce" }) {
+    const testimonials = page.getByTestId("home-testimonials").getByTestId("testimonial");
+    await page.emulateMedia({ reducedMotion });
+    await page.clock.install();
+    await page.goto("/");
+    await waitForPageSettled({ page });
+    await testimonials.first().scrollIntoViewIfNeeded();
+    await expect(testimonials.first()).toBeInViewport();
+    await expect(testimonials.nth(1)).not.toBeInViewport();
+
+    await page.clock.runFor("00:15");
+
+    return testimonials;
+  }
+
+  test("Then the second one takes the place of the first", async ({ page }) => {
+    const testimonials = await leaveTestimonialsAlone(page, { reducedMotion: "no-preference" });
+
+    await expect(testimonials.nth(1)).toBeInViewport();
+    await expect(testimonials.first()).not.toBeInViewport();
+  });
+
+  test("Then the first one is still showing, for a visitor who has turned off animations", async ({ page }) => {
+    const testimonials = await leaveTestimonialsAlone(page, { reducedMotion: "reduce" });
+    // a slide that has started to move needs a moment to arrive
+    await page.clock.runFor("00:02");
+
+    await expect(testimonials.first()).toBeInViewport({ ratio: 1 });
+    await expect(testimonials.nth(1)).not.toBeInViewport();
+  });
+});
+
+// can probably go with stopMoving in Testimonials.vue once the site is on Nuxt UI 5
+test("When picking the last dot under the testimonials and leaving them alone for 15 seconds, Then the last testimonial is still showing", async ({
+  page,
+}) => {
+  const section = page.getByTestId("home-testimonials");
+  const testimonials = section.getByTestId("testimonial");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.install();
+  await page.goto("/");
+  await waitForPageSettled({ page });
+  await testimonials.first().scrollIntoViewIfNeeded();
+
+  await section.getByRole("tab").last().click();
+  await expect(testimonials.last()).toBeInViewport({ ratio: 1 });
+  await page.clock.runFor("00:15");
+  // a slide that has started to move needs a moment to arrive
+  await page.clock.runFor("00:02");
+
+  await expect(testimonials.last()).toBeInViewport({ ratio: 1 });
+  await expect(testimonials.first()).not.toBeInViewport();
 });
 
 test("When requesting the scheduler that the site links to, Then it is live", async ({ request }) => {

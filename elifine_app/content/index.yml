@@ -57,3 +57,51 @@ experience:
         logo:
           light: /images/employers/coyne-scientific.png
           dark: /images/employers/coyne-scientific.png
+testimonials:
+  - quote: >-
+      I have been fortunate to work with Eli at 3 companies now... He has such a diverse skill set that sets him apart
+      from many of the other lab automation leaders I've encountered... He has a great mix of engineering and science,
+      and when coupled with his team leader managing skills, he is truly inspiring... In addition, he is an engaging
+      and fair customer/vendor partner.
+    author:
+      name: Chris Muldowney
+      description: Owner & President, Tekmatic
+      avatar:
+        src: /images/clients/chris-muldowney.webp
+  - quote: >-
+      Eli hit the ground running and quickly began to pull together pieces of the project in an independent manner
+      with little guidance. Eli has exceptional communications skills and was able to present even the bioinformatics
+      aspects of the project to us in a clear manner. I would highly recommend Eli to anyone who wants to expand their
+      company's research/capabilities with a project incorporating bioinformatics and NextGen Sequencing analysis.
+    author:
+      name: Gabriela Denning, PhD
+      description: COO, Expression Therapeutics
+      avatar:
+        src: /images/clients/gabriela-denning.webp
+  - quote: >-
+      Our company has greatly benefited from our association with Eli Fine. He has a deep understanding of the science
+      and has assisted with key portions of our patent filings and a successful SBIR grant application. By training
+      our lead scientist in new techniques and providing experimental designs, Eli allowed us to rapidly acquire vital
+      new data. I would highly recommend Eli's services to small businesses in the genomics field.
+    author:
+      name: Tony Materna
+      description: President & CEO, Haplomics
+      avatar:
+        src: /images/clients/tony-materna.webp
+  - quote: >-
+      Eli is very intelligent, thinks critically and independently, and has excellent communication skills. He is
+      highly motivated, works very hard, and gets along very well with others. He has an unusual ability of combining
+      physical and bioinformatics modeling with wet-lab biological experiments, and developing computational
+      algorithms for better design of engineered nucleases.
+    author:
+      name: Gang Bao, PhD
+      description: Professor, Georgia Institute of Technology
+      avatar:
+        src: /images/clients/gang-bao.webp
+  - quote: >-
+      In our collaboration, Eli has been very productive and very rigorous in his work.
+    author:
+      name: Matthew Porteus, MD, PhD
+      description: Professor, Stanford University
+      avatar:
+        src: /images/clients/matthew-porteus.webp
