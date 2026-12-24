@@ -25,6 +25,16 @@ export default defineContentConfig({
             }),
           ),
         }),
+        testimonials: z.array(
+          z.object({
+            quote: z.string().nonempty(),
+            author: z.object({
+              name: z.string().nonempty(),
+              description: z.string().nonempty(),
+              avatar: z.object({ src: z.string().nonempty() }),
+            }),
+          }),
+        ),
       }),
     }),
     openSource: defineCollection({
