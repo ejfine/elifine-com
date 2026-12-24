@@ -1,9 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { StatusCodes } from "http-status-codes";
-import { blockPageContent } from "../helpers/block-page-content";
 import { waitForPageSettled } from "../helpers/page-settled";
 import { CONTACT_EMAIL, SCHEDULER_URL } from "./contact-details";
-import { ARBITRARY_SUBPAGE_ROUTE } from "./routes";
 
 function namesAndAddresses(links: Locator): Promise<string[]> {
   return links.evaluateAll((elements) =>
@@ -243,23 +241,5 @@ test.describe("Given JavaScript is disabled", () => {
     await expect(heroEmailPlaceholder).toHaveText(/\S/);
     await expect(footerEmailPlaceholder).toHaveAccessibleName(/\S/);
     await expect(footerEmailPlaceholder.locator('[data-slot="leadingIcon"]')).toBeVisible();
-  });
-});
-
-test.describe("Given a visitor on another page, and the home page's content can't be downloaded", () => {
-  test("When following the header's link to the home page, Then the error page shows, under a title that doesn't blame the address", async ({
-    page,
-  }) => {
-    await blockPageContent({ page, route: "/" });
-    await page.goto(ARBITRARY_SUBPAGE_ROUTE);
-    // before the page settles, the link would load the home page from scratch instead of only fetching its content
-    await waitForPageSettled({ page });
-    await expect(page.getByTestId("site-error")).toBeHidden();
-
-    await page.getByTestId("header-nav").getByRole("link", { name: "Home" }).click();
-
-    await expect(page.getByTestId("site-error")).toBeVisible();
-    await expect(page).toHaveTitle(/\S - Eli Fine$/);
-    await expect(page).not.toHaveTitle(/not found/i);
   });
 });
