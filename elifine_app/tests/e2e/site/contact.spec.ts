@@ -9,7 +9,7 @@ test.describe("When visiting the contact page", () => {
   test("Then the email address is shown as a mailto link", async ({ page }) => {
     await page.goto("/contact/");
 
-    await expect(page.locator(`a[href="mailto:${CONTACT_EMAIL}"]`)).toHaveText(CONTACT_EMAIL);
+    await expect(page.getByRole("main").locator(`a[href="mailto:${CONTACT_EMAIL}"]`)).toHaveText(CONTACT_EMAIL);
   });
 
   test("Then the scheduling link has a visible label and points at a live scheduler page", async ({
@@ -53,7 +53,7 @@ test.describe("Given JavaScript is disabled", () => {
   }) => {
     await page.goto("/contact/");
 
-    const emailPlaceholder = page.getByTestId("contact-placeholder-email");
+    const emailPlaceholder = page.getByRole("main").getByTestId("contact-placeholder-email");
     const schedulerPlaceholder = page.getByTestId("contact-placeholder-scheduler");
 
     await expect(emailPlaceholder).toBeDisabled();

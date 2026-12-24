@@ -27,24 +27,35 @@ test.describe("When visiting the home page", () => {
     await expect(headshot).not.toHaveJSProperty("naturalWidth", 0);
   });
 
-  test("Then the hero links to the scheduler, a new email and everything the footer links to", async ({ page }) => {
+  test("Then the hero and the footer both link to a new email, and the hero also links to the scheduler and everything else in the footer", async ({
+    page,
+  }) => {
     await page.goto("/");
 
     const hero = page.getByTestId("home-hero");
     const callLink = hero.getByRole("link", { name: "Book a call" });
     const emailLink = hero.getByRole("link", { name: "Email me" });
+    const footer = page.getByRole("contentinfo");
+    const footerEmailLink = footer.getByRole("link", { name: "Email Eli Fine" });
 
     await expect(callLink).toBeVisible();
     await expect(emailLink).toBeVisible();
+    await expect(footerEmailLink).toBeVisible();
     // compared outside the matcher, which would print the contact details into this public repository's CI log on failure
     expect((await callLink.getAttribute("href")) === SCHEDULER_URL, "Book a call opens the scheduler").toBe(true);
     expect((await emailLink.getAttribute("href")) === `mailto:${CONTACT_EMAIL}`, "Email me addresses Eli").toBe(true);
+    expect(
+      (await footerEmailLink.getAttribute("href")) === `mailto:${CONTACT_EMAIL}`,
+      "The footer's email link addresses Eli",
+    ).toBe(true);
 
-    const footerLinks = await namesAndAddresses(page.getByRole("contentinfo").getByRole("link"));
-    expect(footerLinks).not.toEqual([]);
+    const otherFooterLinks = await namesAndAddresses(
+      footer.getByRole("link").and(page.locator(':not([href^="mailto:"])')),
+    );
+    expect(otherFooterLinks).not.toEqual([]);
     const heroLinks = await namesAndAddresses(hero.getByRole("link"));
 
-    expect(footerLinks.filter((footerLink) => !heroLinks.includes(footerLink))).toEqual([]);
+    expect(otherFooterLinks.filter((footerLink) => !heroLinks.includes(footerLink))).toEqual([]);
   });
 });
 
