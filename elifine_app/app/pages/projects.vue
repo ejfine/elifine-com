@@ -1,6 +1,7 @@
 <template>
   <UPage>
-    <UPageSection>
+    <UPageHero title="Projects" />
+    <UPageSection :ui="{ container: 'pt-0!' }">
       <UPageCard v-for="project in projects" :key="project.stem" :data-testid="`project-card-${project.stem}`">
         <template #leading>
           <span class="text-sm text-muted">{{ project.year }}</span>

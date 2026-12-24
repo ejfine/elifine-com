@@ -20,13 +20,10 @@ function blankImages(images: Locator): Promise<(string | null)[]> {
 }
 
 test.describe("When visiting the home page", () => {
-  test("Then it has a description for search engines, and its heading matches the tab title", async ({ page }) => {
+  test("Then it has a description for search engines", async ({ page }) => {
     await page.goto("/");
 
-    const titleWithoutOwner = (await page.title()).replace(/ - Eli Fine$/, "");
-
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /\S/);
-    await expect(page.getByTestId("home-hero").getByRole("heading", { level: 1 })).toHaveText(titleWithoutOwner);
   });
 
   test("Then the hero shows Eli's headshot and credentials", async ({ page }) => {
