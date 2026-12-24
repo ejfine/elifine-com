@@ -38,6 +38,19 @@ export default defineContentConfig({
         ),
       }),
     }),
+    services: defineCollection({
+      type: "data",
+      source: "services.yml",
+      schema: z.object({
+        categories: z.array(
+          z.object({
+            id: z.string().nonempty(),
+            title: z.string().nonempty(),
+            services: z.array(z.object({ title: z.string().nonempty(), description: z.string().nonempty() })),
+          }),
+        ),
+      }),
+    }),
     openSource: defineCollection({
       type: "data",
       source: "open-source/*.yml",
