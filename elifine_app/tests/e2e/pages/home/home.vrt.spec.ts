@@ -17,6 +17,31 @@ vrtTest("When visiting the home page, Then its header matches the light and dark
   await expectElementScreenshot(page.getByTestId("header-nav"), "home-header.png");
 });
 
+vrtTest.describe("Given the site's scripts have not loaded yet", () => {
+  for (const colorScheme of ["light", "dark"] as const) {
+    vrtTest(
+      `When visiting the home page in ${colorScheme} mode, Then the contact links in the footer and the hero match their loading baselines`,
+      async ({ page }) => {
+        // Turning JavaScript off would also stop the inline script that applies dark mode.
+        await page.route(/\/_nuxt\/.*\.js$/, (route) => route.abort());
+        await page.emulateMedia({ colorScheme });
+
+        await page.goto("/");
+
+        // On the whole footer, losing the link's text changes too few pixels to fail the comparison.
+        await expectElementScreenshot(
+          page.getByRole("contentinfo").getByTestId("contact-placeholder-email"),
+          "home-footer-email-link-loading.png",
+          { colorSchemes: [colorScheme] },
+        );
+        await expectElementScreenshot(page.getByTestId("hero-contact-links"), "home-hero-contact-links-loading.png", {
+          colorSchemes: [colorScheme],
+        });
+      },
+    );
+  }
+});
+
 vrtTest.describe("Given a small phone screen", () => {
   vrtTest.use({ viewport: { width: 375, height: 667 } });
 

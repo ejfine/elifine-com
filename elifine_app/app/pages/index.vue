@@ -17,7 +17,7 @@
       <MDC :value="page.title" tag="span" unwrap="p" />
     </template>
     <template #links>
-      <div class="flex flex-wrap justify-center gap-2">
+      <div data-testid="hero-contact-links" class="flex flex-wrap justify-center gap-2">
         <ObfuscatedLink kind="scheduler" label="Book a call" />
         <ObfuscatedLink kind="email" label="Email me" />
       </div>
