@@ -8,6 +8,7 @@ export default defineContentConfig({
       schema: z.object({
         title: z.string().nonempty(),
         description: z.string().nonempty(),
+        credentials: z.string().nonempty(),
         experience: z.object({
           title: z.string().nonempty(),
           items: z.array(

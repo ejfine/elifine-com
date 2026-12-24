@@ -29,13 +29,15 @@ test.describe("When visiting the home page", () => {
     await expect(page.getByTestId("home-hero").getByRole("heading", { level: 1 })).toHaveText(titleWithoutOwner);
   });
 
-  test("Then the hero shows Eli's headshot", async ({ page }) => {
+  test("Then the hero shows Eli's headshot and credentials", async ({ page }) => {
     await page.goto("/");
 
-    const headshot = page.getByTestId("home-hero").getByRole("img", { name: "Eli Fine" });
+    const hero = page.getByTestId("home-hero");
+    const headshot = hero.getByRole("img", { name: "Eli Fine" });
 
     await expect(headshot).toBeVisible();
     await expect(headshot).not.toHaveJSProperty("naturalWidth", 0);
+    await expect(hero.getByTestId("hero-credentials")).toHaveText(/\S/);
   });
 
   test("Then the hero and the footer both link to a new email, and the hero also links to the scheduler and everything else in the footer", async ({
