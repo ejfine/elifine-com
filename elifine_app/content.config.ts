@@ -17,7 +17,10 @@ export default defineContentConfig({
               company: z.object({
                 name: z.string().nonempty(),
                 url: z.string().nonempty().optional(),
-                logo: z.string().nonempty(),
+                logo: z.object({
+                  light: z.string().nonempty(),
+                  dark: z.string().nonempty(),
+                }),
               }),
             }),
           ),

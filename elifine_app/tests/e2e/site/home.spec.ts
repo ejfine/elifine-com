@@ -84,7 +84,7 @@ test.describe("When visiting the home page", () => {
 
     const experience = page.getByTestId("home-experience");
     const roles = experience.getByRole("listitem");
-    const logos = experience.getByTestId("employer-logo");
+    const logos = experience.getByTestId("employer-logo").locator("img").filter({ visible: true });
 
     await expect(roles).not.toHaveCount(0);
     await expect(logos).toHaveCount(await roles.count());
@@ -97,6 +97,22 @@ test.describe("When visiting the home page", () => {
         ),
       )
       .toEqual([]);
+  });
+
+  test("Then an employer whose logo is black shows a different version of it in dark mode", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+
+    // any employer whose own logo is black would do
+    const role = page.getByTestId("home-experience").getByRole("listitem").filter({ hasText: "Resilience" });
+    const visibleLogo = role.locator("img").filter({ visible: true });
+
+    await expect(visibleLogo).toHaveAttribute("src", /\S/);
+    const lightModeSource = (await visibleLogo.getAttribute("src")) ?? "";
+
+    await page.emulateMedia({ colorScheme: "dark" });
+
+    await expect(visibleLogo).not.toHaveAttribute("src", lightModeSource);
   });
 });
 

@@ -18,14 +18,15 @@
             {{ role.company.name }}
           </ULink>
           <span v-else class="font-medium">{{ role.company.name }}</span>
-          <NuxtImg
-            data-testid="employer-logo"
-            :src="role.company.logo"
-            alt=""
-            width="20"
-            height="20"
-            class="ms-1.5 inline-block size-5 rounded-sm bg-white p-0.5 align-text-bottom"
-          />
+          <span data-testid="employer-logo" class="ms-1.5 inline-flex align-text-bottom">
+            <UColorModeImage
+              :light="role.company.logo.light"
+              :dark="role.company.logo.dark"
+              alt=""
+              height="16"
+              class="h-4 w-auto"
+            />
+          </span>
         </span>
       </li>
     </ul>

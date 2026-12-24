@@ -11,37 +11,49 @@ description: >-
 experience:
   title: Work Experience
   items:
-    - date: 2025 – Present
+    - date: 2025 - Present
       position: Principal Lab Automation Software Engineer
       company:
         name: Lab Sync
         url: https://www.lab-sync.com
-        logo: /images/employers/lab-sync.png
+        logo:
+          light: /images/employers/lab-sync-light.png
+          dark: /images/employers/lab-sync-dark.png
     - date: "2024"
       position: Principal Laboratory Automation Engineer
       company:
         name: Vivodyne
         url: https://www.vivodyne.com
-        logo: /images/employers/vivodyne.png
-    - date: 2021 – 2023
+        logo:
+          light: /images/employers/vivodyne-light.png
+          dark: /images/employers/vivodyne-dark.png
+    - date: 2021 - 2023
       position: Director of Automation & Process Engineering
       company:
         name: Resilience
         url: https://resilience.com
-        logo: /images/employers/resilience.png
-    - date: 2019 – 2021
+        logo:
+          light: /images/employers/resilience-light.png
+          dark: /images/employers/resilience-dark.png
+    - date: 2019 - 2021
       position: Director of Lab Automation & Software Engineering
       company:
         name: Curi Bio
         url: https://www.curibio.com
-        logo: /images/employers/curi-bio.png
-    - date: 2017 – 2019
+        logo:
+          light: /images/employers/curi-bio.png
+          dark: /images/employers/curi-bio.png
+    - date: 2017 - 2019
       position: Sr. Director of Lab Automation & Data Science
       company:
         name: Coyne Scientific
-        logo: /images/employers/coyne-scientific.png
-    - date: 2015 – 2016
+        logo:
+          light: /images/employers/coyne-scientific.png
+          dark: /images/employers/coyne-scientific.png
+    - date: 2015 - 2016
       position: Director of Genomics
       company:
         name: Coyne Scientific
-        logo: /images/employers/coyne-scientific.png
+        logo:
+          light: /images/employers/coyne-scientific.png
+          dark: /images/employers/coyne-scientific.png
