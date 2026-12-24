@@ -1,6 +1,6 @@
 <template>
   <UPage>
-    <UPageHero title="Open Source Tools" />
+    <UPageHero :title="title" />
     <UPageSection :ui="{ container: 'pt-0!' }">
       <UPageGrid class="lg:grid-cols-2">
         <UPageCard
@@ -39,7 +39,9 @@
 </template>
 
 <script setup lang="ts">
-useSeoMeta({ title: "Open Source Tools" });
+const title = "Open Source Tools";
+useSeoMeta({ title });
+defineOgImage("NameCard", { title });
 
 const { data: tools } = await useAsyncData("open-source", () => queryCollection("openSource").all());
 
