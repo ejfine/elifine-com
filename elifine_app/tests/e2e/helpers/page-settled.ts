@@ -1,7 +1,8 @@
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { missingIcons } from "./missing-icons";
 
-// Screenshots taken before the page settles pick up fallback fonts, blank lazy images, or pre-hydration
-// markup, and those differ from run to run. Wait for all three before taking one.
+// Screenshots taken before the page settles pick up fallback fonts, blank lazy images, blank icons, or
+// pre-hydration markup, and those differ from run to run. Wait for all four before taking one.
 export async function waitForPageSettled({ page }: { page: Page }): Promise<void> {
   // Vue sets __vue_app__ on the mount element and Nuxt exposes its app as the $nuxt global property, whose
   // isHydrating flag flips to false once hydration finishes. Neither is typed on the DOM element, hence the
@@ -30,6 +31,7 @@ export async function waitForPageSettled({ page }: { page: Page }): Promise<void
   await page.waitForFunction(() =>
     Array.from(document.images).every((image) => image.complete && image.naturalWidth > 0),
   );
+  await expect.poll(async () => missingIcons({ page })).toEqual([]);
   await page.evaluate(() => {
     window.scrollTo(0, 0);
   });

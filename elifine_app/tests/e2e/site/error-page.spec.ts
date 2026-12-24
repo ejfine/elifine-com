@@ -1,5 +1,6 @@
 import { faker } from "@faker-js/faker";
 import { expect, test } from "@playwright/test";
+import { missingIcons } from "../helpers/missing-icons";
 
 test("When visiting an address that does not exist, Then the tab title says so, and the site's header is still there to navigate with", async ({
   page,
@@ -8,6 +9,21 @@ test("When visiting an address that does not exist, Then the tab title says so, 
 
   await expect(page).toHaveTitle(/not found/i);
   await expect(page.getByTestId("header-nav")).toBeVisible();
+});
+
+test("Given no other website can be reached, When visiting an address that does not exist, Then every icon is still shown", async ({
+  page,
+  baseURL,
+}) => {
+  await page.route(
+    (url) => url.origin !== baseURL,
+    async (route) => route.abort(),
+  );
+
+  await page.goto(`/${faker.string.uuid()}/`);
+
+  await expect(page.locator(".iconify")).not.toHaveCount(0);
+  await expect.poll(async () => missingIcons({ page })).toEqual([]);
 });
 
 test.describe("Given a small phone screen", () => {

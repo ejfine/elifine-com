@@ -24,6 +24,15 @@ export default defineNuxtConfig({
       sqliteConnector: "native", // Node 22.5+ ships node:sqlite, so better-sqlite3 (and its native build) isn't needed
     },
   },
+  icon: {
+    provider: "none", // never fetch an icon from Iconify's website, so an icon that isn't bundled stays blank
+    clientBundle: {
+      scan: {
+        globInclude: ["app/**/*.{vue,ts}", "content/**/*.yml"], // the default skips .ts files, and utils name icons too
+      },
+      sizeLimitKb: 256, // fail the build if far more icons than the site uses get bundled
+    },
+  },
   ogImage: {
     zeroRuntime: true, // images are rendered at generate time; the site is static so there is no server to render them on request
   },
