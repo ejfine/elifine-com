@@ -132,6 +132,39 @@ jobs:
       setup-node: true
       node-version: 24.22.1
 
+  unit-test-infrastructure:
+    needs:
+      - check-skip-duplicate
+      - changes
+      - lint
+    if: needs.check-skip-duplicate.outputs.should-run == 'true' && fromJSON(needs.changes.outputs.classes).code # the pulumi jobs need this one, so they are skipped along with it
+    timeout-minutes: 8
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install latest versions of python packages
+        uses: ./.github/actions/install_deps
+        with:
+          python-version: 3.13.9
+          skip-installing-ssm-plugin-manager: true
+          skip-installing-pulumi-cli: true
+
+      - name: Unit test
+        run: uv --directory=infrastructure run pytest tests/unit --durations=5 --cov-config=../.config/.coveragerc
+
+      - name: Upload test coverage on failure
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: infrastructure-test-coverage
+          path: infrastructure/coverage-report-pytest
+          if-no-files-found: error
+          retention-days: 5
+
   unit-test-frontend:
     name: Unit Test Frontend
     needs:
@@ -271,6 +304,7 @@ jobs:
     uses: ./.github/workflows/pulumi-aws.yml
     needs:
       - build-app-frontend
+      - unit-test-infrastructure
       - e2e-test-build
       - unit-test-frontend
       - test-compiled-frontend-dev
@@ -308,6 +342,7 @@ jobs:
       - get-values
       - lint
       - build-app-frontend
+      - unit-test-infrastructure
       - e2e-test-build
       - unit-test-frontend
       - test-compiled-frontend-dev

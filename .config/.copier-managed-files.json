@@ -163,9 +163,13 @@
         "infrastructure/.python-version",
         "infrastructure/pyproject.toml",
         "infrastructure/src/infrastructure/__init__.py",
+        "infrastructure/src/infrastructure/custom_domain.py",
         "infrastructure/src/infrastructure/jinja_constants.py",
         "infrastructure/src/infrastructure/program.py",
-        "infrastructure/src/infrastructure/pulumi_deploy.py"
+        "infrastructure/src/infrastructure/pulumi_deploy.py",
+        "infrastructure/tests/__init__.py",
+        "infrastructure/tests/unit/__init__.py",
+        "infrastructure/tests/unit/test_custom_domain.py"
       ]
     }
   ]
