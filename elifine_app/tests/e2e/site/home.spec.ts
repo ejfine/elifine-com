@@ -194,6 +194,28 @@ test.describe("When leaving the testimonials alone for 15 seconds", () => {
   });
 });
 
+// can probably go with stopMoving in Testimonials.vue once the site is on Nuxt UI 5
+test("When picking the last dot under the testimonials and leaving them alone for 15 seconds, Then the last testimonial is still showing", async ({
+  page,
+}) => {
+  const section = page.getByTestId("home-testimonials");
+  const testimonials = section.getByTestId("testimonial");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.install();
+  await page.goto("/");
+  await waitForPageSettled({ page });
+  await testimonials.first().scrollIntoViewIfNeeded();
+
+  await section.getByRole("tab").last().click();
+  await expect(testimonials.last()).toBeInViewport({ ratio: 1 });
+  await page.clock.runFor("00:15");
+  // a slide that has started to move needs a moment to arrive
+  await page.clock.runFor("00:02");
+
+  await expect(testimonials.last()).toBeInViewport({ ratio: 1 });
+  await expect(testimonials.first()).not.toBeInViewport();
+});
+
 test("When requesting the scheduler that the site links to, Then it is live", async ({ request }) => {
   const response = await request.get(SCHEDULER_URL);
 
