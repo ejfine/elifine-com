@@ -69,7 +69,7 @@ test("When requesting the scheduler that the site links to, Then it is live", as
 test.describe("Given JavaScript is disabled", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("When visiting the home page, Then each contact link shows as a disabled placeholder with a visible label, keeping the footer link's icon", async ({
+  test("When visiting the home page, Then each contact link shows as a disabled placeholder, with a visible label in the hero, and an icon and an accessible name in the footer", async ({
     page,
   }) => {
     await page.goto("/");
@@ -84,7 +84,7 @@ test.describe("Given JavaScript is disabled", () => {
     await expect(footerEmailPlaceholder).toBeDisabled();
     await expect(heroSchedulerPlaceholder).toHaveText(/\S/);
     await expect(heroEmailPlaceholder).toHaveText(/\S/);
-    await expect(footerEmailPlaceholder).toHaveText(/\S/);
+    await expect(footerEmailPlaceholder).toHaveAccessibleName(/\S/);
     await expect(footerEmailPlaceholder.locator('[data-slot="leadingIcon"]')).toBeVisible();
   });
 });

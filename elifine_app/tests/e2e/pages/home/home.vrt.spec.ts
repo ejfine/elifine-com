@@ -28,7 +28,7 @@ vrtTest.describe("Given the site's scripts have not loaded yet", () => {
 
         await page.goto("/");
 
-        // On the whole footer, losing the link's text changes too few pixels to fail the comparison.
+        // On the whole footer, text appearing next to this icon changes too few pixels to fail the comparison.
         await expectElementScreenshot(
           page.getByRole("contentinfo").getByTestId("contact-placeholder-email"),
           "home-footer-email-link-loading.png",

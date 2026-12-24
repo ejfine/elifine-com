@@ -12,7 +12,7 @@
       @click="copyLinkText(link.text)"
     />
   </span>
-  <UButton v-else v-bind="$attrs" disabled label="Loading…" :data-testid="`contact-placeholder-${kind}`" />
+  <UButton v-else label="Loading…" v-bind="$attrs" disabled :data-testid="`contact-placeholder-${kind}`" />
 </template>
 
 <script setup lang="ts">
