@@ -2,7 +2,7 @@ import { faker } from "@faker-js/faker";
 import { expect, test } from "@playwright/test";
 import { StatusCodes } from "http-status-codes";
 import { deployedBaseUrl } from "../target";
-import { BARE_DOMAIN_HOST, PRODUCTION_HOST } from "./routes";
+import { ARBITRARY_SUBPAGE_ROUTE, BARE_DOMAIN_HOST, PRODUCTION_HOST } from "./routes";
 
 test.describe("Given the suite is running against production", () => {
   test.skip(
@@ -15,16 +15,18 @@ test.describe("Given the suite is running against production", () => {
   }) => {
     const query = `q=${faker.string.alphanumeric(8)}`;
 
-    const response = await request.get(`https://${BARE_DOMAIN_HOST}/about/?${query}`, { maxRedirects: 0 });
+    const response = await request.get(`https://${BARE_DOMAIN_HOST}${ARBITRARY_SUBPAGE_ROUTE}?${query}`, {
+      maxRedirects: 0,
+    });
 
     expect(response.status()).toBe(StatusCodes.MOVED_PERMANENTLY);
-    expect(response.headers().location).toBe(`https://${PRODUCTION_HOST}/about/?${query}`);
+    expect(response.headers().location).toBe(`https://${PRODUCTION_HOST}${ARBITRARY_SUBPAGE_ROUTE}?${query}`);
   });
 
   test("When requesting www over plain HTTP, Then it permanently redirects to HTTPS", async ({ request }) => {
-    const response = await request.get(`http://${PRODUCTION_HOST}/about/`, { maxRedirects: 0 });
+    const response = await request.get(`http://${PRODUCTION_HOST}${ARBITRARY_SUBPAGE_ROUTE}`, { maxRedirects: 0 });
 
     expect(response.status()).toBe(StatusCodes.MOVED_PERMANENTLY);
-    expect(response.headers().location).toBe(`https://${PRODUCTION_HOST}/about/`);
+    expect(response.headers().location).toBe(`https://${PRODUCTION_HOST}${ARBITRARY_SUBPAGE_ROUTE}`);
   });
 });
