@@ -2,7 +2,13 @@
   <UPage>
     <UPageHero title="Projects" />
     <UPageSection :ui="{ container: 'pt-0!' }">
-      <UPageCard v-for="project in projects" :key="project.stem" :data-testid="`project-card-${project.stem}`">
+      <UPageCard
+        v-for="project in projects"
+        :key="project.stem"
+        :data-testid="`project-card-${project.stem}`"
+        orientation="horizontal"
+        :ui="{ wrapper: 'max-lg:order-last' }"
+      >
         <template #leading>
           <span class="text-sm text-muted">{{ project.year }}</span>
         </template>
@@ -18,6 +24,15 @@
         <template #footer>
           <UButton data-testid="project-link" :to="project.url" label="Watch the video" color="neutral" />
         </template>
+        <NuxtImg
+          :src="project.image.src"
+          :alt="project.image.alt"
+          width="1280"
+          height="800"
+          sizes="400px sm:640px lg:400px"
+          densities="1x 2x"
+          class="w-full rounded-lg"
+        />
       </UPageCard>
     </UPageSection>
   </UPage>

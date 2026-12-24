@@ -6,6 +6,7 @@ test.describe("When visiting the projects page", () => {
 
     // any project with a video would do
     const card = page.getByTestId("project-card-projects/human-cell-manufacturing-and-assay");
+    const photo = card.getByRole("img", { name: /\S/ });
 
     await expect(card.getByTestId("project-link")).toHaveAttribute(
       "href",
@@ -19,5 +20,7 @@ test.describe("When visiting the projects page", () => {
     );
     await expect(card.getByRole("listitem").filter({ hasText: "16-hour" })).toBeVisible();
     await expect(card).toContainText("2017");
+    await expect(photo).toBeVisible();
+    await expect(photo).not.toHaveJSProperty("naturalWidth", 0);
   });
 });
