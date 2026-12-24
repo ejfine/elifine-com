@@ -1,4 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
+import { StatusCodes } from "http-status-codes";
 import { waitForPageSettled } from "../helpers/page-settled";
 import { CONTACT_EMAIL, SCHEDULER_URL } from "./contact-details";
 
@@ -56,6 +57,35 @@ test.describe("When visiting the home page", () => {
     const heroLinks = await namesAndAddresses(hero.getByRole("link"));
 
     expect(otherFooterLinks.filter((footerLink) => !heroLinks.includes(footerLink))).toEqual([]);
+  });
+});
+
+test("When requesting the scheduler that the site links to, Then it is live", async ({ request }) => {
+  const response = await request.get(SCHEDULER_URL);
+
+  expect(response.status()).toBe(StatusCodes.OK);
+});
+
+test.describe("Given JavaScript is disabled", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("When visiting the home page, Then each contact link shows as a disabled placeholder with a visible label, keeping the footer link's icon", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const hero = page.getByTestId("home-hero");
+    const heroSchedulerPlaceholder = hero.getByTestId("contact-placeholder-scheduler");
+    const heroEmailPlaceholder = hero.getByTestId("contact-placeholder-email");
+    const footerEmailPlaceholder = page.getByRole("contentinfo").getByTestId("contact-placeholder-email");
+
+    await expect(heroSchedulerPlaceholder).toBeDisabled();
+    await expect(heroEmailPlaceholder).toBeDisabled();
+    await expect(footerEmailPlaceholder).toBeDisabled();
+    await expect(heroSchedulerPlaceholder).toHaveText(/\S/);
+    await expect(heroEmailPlaceholder).toHaveText(/\S/);
+    await expect(footerEmailPlaceholder).toHaveText(/\S/);
+    await expect(footerEmailPlaceholder.locator('[data-slot="leadingIcon"]')).toBeVisible();
   });
 });
 
