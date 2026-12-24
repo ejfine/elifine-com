@@ -1,6 +1,6 @@
 <template>
   <UPage>
-    <UPageHero title="Projects" />
+    <UPageHero :title="title" />
     <UPageSection :ui="{ container: 'pt-0!' }">
       <UPageCard
         v-for="project in projects"
@@ -39,7 +39,9 @@
 </template>
 
 <script setup lang="ts">
-useSeoMeta({ title: "Projects" });
+const title = "Projects";
+useSeoMeta({ title });
+defineOgImage("NameCard", { title });
 
 const { data: projects } = await useAsyncData("projects", () => queryCollection("projects").all());
 
