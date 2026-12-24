@@ -48,5 +48,17 @@ export default defineContentConfig({
         infoUrl: z.string().nonempty(),
       }),
     }),
+    projects: defineCollection({
+      type: "data",
+      source: "projects/*.yml",
+      schema: z.object({
+        title: z.string().nonempty(),
+        description: z.string().nonempty(),
+        highlights: z.array(z.string().nonempty()),
+        year: z.number().int(),
+        image: z.object({ src: z.string().nonempty(), alt: z.string().nonempty() }),
+        url: z.string().nonempty(),
+      }),
+    }),
   },
 });

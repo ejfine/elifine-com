@@ -1,0 +1,12 @@
+title: Automated Human Cell Manufacturing & Assay System
+description: I designed, integrated, and programmed a workcell to screen compounds across cells from a cohort of different donors.
+highlights:
+  - Culturing and differentiating induced pluripotent stem cells (iPSCs) into cardiomyocytes.
+  - Supporting cryobanking and automated thawing of vials on-deck.
+  - Custom scheduling software layer to handle maintaining staggered and overlapping 6-week long workflows.
+  - Facilitated daily 16-hour "lights-out" walkaway time for performing routine culture maintenance.
+url: https://www.youtube.com/watch?v=FbcqWsyUJ6w
+year: 2017
+image:
+  src: /images/projects/human-cell-manufacturing-and-assay.webp
+  alt: Eli Fine standing next to part of the automated cell culture system
