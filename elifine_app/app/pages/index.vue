@@ -17,7 +17,7 @@
         <MDC :value="page.title" tag="span" unwrap="p" />
       </template>
       <template #body>
-        <p data-testid="hero-credentials" class="text-sm text-muted">{{ page.credentials }}</p>
+        <p data-testid="hero-credentials" class="text-sm text-muted text-balance">{{ page.credentials }}</p>
       </template>
       <template #links>
         <div data-testid="hero-contact-links" class="flex flex-wrap justify-center gap-2">
