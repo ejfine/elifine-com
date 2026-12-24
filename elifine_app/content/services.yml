@@ -1,0 +1,52 @@
+categories:
+  - id: lab-automation
+    title: Lab Automation & Robotics
+    services:
+      - title: Liquid Handling Robotics
+        description: >-
+          Custom methods for your liquid handlers, including Hamilton STAR, Dynamic Devices Lynx, Formulatrix Mantis,
+          and Beckman Biomek.
+      - title: Automated Workcells
+        description: >-
+          Design, integration, and programming of workcells where robotic arms, liquid handlers, incubators, and imagers
+          run a whole assay together.
+      - title: Instrument Drivers & Control Software
+        description: >-
+          Software that controls your instruments directly, when the software they came with doesn't fit into an automated
+          workflow.
+  - id: software
+    title: Software, Cloud & Data
+    services:
+      - title: Lab System Integration
+        description: >-
+          Connections between your electronic lab notebook, LIMS, instruments, and workcells, so that requests reach the
+          lab and results come back without anyone copying them by hand.
+      - title: Web Applications for Scientists
+        description: >-
+          Complete applications for planning, tracking, and analyzing lab work, hosted on AWS or on your own servers.
+      - title: Lab PC Management
+        description: >-
+          Software and robot methods deployed and updated across all of your lab computers from one place.
+      - title: Cloud Infrastructure
+        description: >-
+          AWS environments defined as code, with automated testing and deployment, so that your team can review, repeat,
+          and maintain them.
+  - id: genomics
+    title: Genomics & Gene Editing
+    services:
+      - title: Sequencing Data Analysis
+        description: >-
+          Custom pipelines for next-generation sequencing data, such as genome editing outcomes and viral integration
+          sites.
+      - title: Genome Editing Design
+        description: >-
+          CRISPR target, donor, and assay design, with analysis of on-target and off-target activity.
+  - id: scientific-writing
+    title: Scientific Writing
+    services:
+      - title: Grants & Patents
+        description: >-
+          Writing and figures for grant proposals, including NIH and SBIR/STTR, and for patent applications.
+      - title: Literature Analysis
+        description: >-
+          A critical look at a paper's methods and results, and what its findings mean for your work.
