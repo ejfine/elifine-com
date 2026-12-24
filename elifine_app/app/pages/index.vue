@@ -3,7 +3,7 @@
     <UPageHero
       data-testid="home-hero"
       :description="page.description"
-      :ui="{ headline: 'flex justify-center', links: 'flex-col items-center' }"
+      :ui="{ headline: 'flex justify-center', body: 'mt-4', links: 'flex-col items-center' }"
     >
       <template #headline>
         <UColorModeAvatar
@@ -15,6 +15,9 @@
       </template>
       <template #title>
         <MDC :value="page.title" tag="span" unwrap="p" />
+      </template>
+      <template #body>
+        <p data-testid="hero-credentials" class="text-sm text-muted text-balance">{{ page.credentials }}</p>
       </template>
       <template #links>
         <div data-testid="hero-contact-links" class="flex flex-wrap justify-center gap-2">

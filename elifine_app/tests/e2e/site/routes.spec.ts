@@ -1,16 +1,17 @@
 import { faker } from "@faker-js/faker";
 import { expect, test } from "@playwright/test";
 import { StatusCodes } from "http-status-codes";
+import { ARBITRARY_SUBPAGE_ROUTE } from "./routes";
 
 test.describe("When requesting a page route without its trailing slash", () => {
   test("Then it redirects to the trailing-slash URL", async ({ request }) => {
-    const response = await request.get("/about", { maxRedirects: 0 });
+    const response = await request.get(ARBITRARY_SUBPAGE_ROUTE.replace(/\/$/, ""), { maxRedirects: 0 });
 
     const location = response.headers().location;
 
     // S3 website endpoints answer 302; the local serve-handler stand-in can only answer 301. Either is a correct redirect.
     expect([StatusCodes.MOVED_PERMANENTLY, StatusCodes.MOVED_TEMPORARILY]).toContain(response.status());
-    expect(new URL(location ?? "", response.url()).pathname).toBe("/about/");
+    expect(new URL(location ?? "", response.url()).pathname).toBe(ARBITRARY_SUBPAGE_ROUTE);
   });
 });
 

@@ -1,7 +1,9 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { StatusCodes } from "http-status-codes";
+import { blockPageContent } from "../helpers/block-page-content";
 import { waitForPageSettled } from "../helpers/page-settled";
 import { CONTACT_EMAIL, SCHEDULER_URL } from "./contact-details";
+import { ARBITRARY_SUBPAGE_ROUTE } from "./routes";
 
 function namesAndAddresses(links: Locator): Promise<string[]> {
   return links.evaluateAll((elements) =>
@@ -27,13 +29,15 @@ test.describe("When visiting the home page", () => {
     await expect(page.getByTestId("home-hero").getByRole("heading", { level: 1 })).toHaveText(titleWithoutOwner);
   });
 
-  test("Then the hero shows Eli's headshot", async ({ page }) => {
+  test("Then the hero shows Eli's headshot and credentials", async ({ page }) => {
     await page.goto("/");
 
-    const headshot = page.getByTestId("home-hero").getByRole("img", { name: "Eli Fine" });
+    const hero = page.getByTestId("home-hero");
+    const headshot = hero.getByRole("img", { name: "Eli Fine" });
 
     await expect(headshot).toBeVisible();
     await expect(headshot).not.toHaveJSProperty("naturalWidth", 0);
+    await expect(hero.getByTestId("hero-credentials")).toHaveText(/\S/);
   });
 
   test("Then the hero and the footer both link to a new email, and the hero also links to the scheduler and everything else in the footer", async ({
@@ -249,13 +253,11 @@ test.describe("Given a visitor on another page, and the home page's content can'
   test("When following the header's link to the home page, Then the error page shows, under a title that doesn't blame the address", async ({
     page,
   }) => {
-    await page.route(/_payload\.json/, (route) => route.abort());
-    // without a page's saved data, Nuxt Content looks its content up in a database it runs in the browser
-    await page.route(/\.wasm$/, (route) => route.abort());
-    // any page but the home page would do
-    await page.goto("/about/");
-    // before the page settles, the link would load the home page from scratch, which has its content built in
+    await blockPageContent({ page, route: "/" });
+    await page.goto(ARBITRARY_SUBPAGE_ROUTE);
+    // before the page settles, the link would load the home page from scratch instead of only fetching its content
     await waitForPageSettled({ page });
+    await expect(page.getByTestId("site-error")).toBeHidden();
 
     await page.getByTestId("header-nav").getByRole("link", { name: "Home" }).click();
 
