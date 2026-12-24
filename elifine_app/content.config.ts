@@ -8,6 +8,20 @@ export default defineContentConfig({
       schema: z.object({
         title: z.string().nonempty(),
         description: z.string().nonempty(),
+        experience: z.object({
+          title: z.string().nonempty(),
+          items: z.array(
+            z.object({
+              date: z.string().nonempty(),
+              position: z.string().nonempty(),
+              company: z.object({
+                name: z.string().nonempty(),
+                url: z.string().nonempty().optional(),
+                logo: z.string().nonempty(),
+              }),
+            }),
+          ),
+        }),
       }),
     }),
     openSource: defineCollection({

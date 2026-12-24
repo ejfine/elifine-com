@@ -58,6 +58,46 @@ test.describe("When visiting the home page", () => {
 
     expect(otherFooterLinks.filter((footerLink) => !heroLinks.includes(footerLink))).toEqual([]);
   });
+
+  test("Then a past employer in the experience section links to its own site in a new tab", async ({ page }) => {
+    await page.goto("/");
+
+    // any employer whose site is still up would do
+    const employerLink = page.getByTestId("home-experience").getByRole("link", { name: "Resilience" });
+
+    await expect(employerLink).toHaveAttribute("href", "https://resilience.com");
+    await expect(employerLink).toHaveAttribute("target", "_blank");
+  });
+
+  test("Then a past employer that has no site shows in the experience section as plain text", async ({ page }) => {
+    await page.goto("/");
+
+    // any employer listed without a site would do
+    const mentions = page.getByTestId("home-experience").getByText("Coyne Scientific");
+
+    await expect(mentions).not.toHaveCount(0);
+    await expect(mentions.and(page.locator("a, button"))).toHaveCount(0);
+  });
+
+  test("Then every role in the experience section shows its employer's logo", async ({ page }) => {
+    await page.goto("/");
+
+    const experience = page.getByTestId("home-experience");
+    const roles = experience.getByRole("listitem");
+    const logos = experience.getByTestId("employer-logo");
+
+    await expect(roles).not.toHaveCount(0);
+    await expect(logos).toHaveCount(await roles.count());
+    await expect
+      .poll(() =>
+        logos.evaluateAll((elements) =>
+          elements
+            .filter((element) => !(element instanceof HTMLImageElement) || element.naturalWidth === 0)
+            .map((element) => element.getAttribute("src")),
+        ),
+      )
+      .toEqual([]);
+  });
 });
 
 test("When requesting the scheduler that the site links to, Then it is live", async ({ request }) => {

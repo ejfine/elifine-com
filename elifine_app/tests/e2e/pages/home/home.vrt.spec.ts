@@ -28,15 +28,16 @@ vrtTest.describe("Given the site's scripts have not loaded yet", () => {
 
         await page.goto("/");
 
+        // The hero comes first: scrolling back up from the footer would leave its links under the floating header.
+        await expectElementScreenshot(page.getByTestId("hero-contact-links"), "home-hero-contact-links-loading.png", {
+          colorSchemes: [colorScheme],
+        });
         // On the whole footer, text appearing next to this icon changes too few pixels to fail the comparison.
         await expectElementScreenshot(
           page.getByRole("contentinfo").getByTestId("contact-placeholder-email"),
           "home-footer-email-link-loading.png",
           { colorSchemes: [colorScheme] },
         );
-        await expectElementScreenshot(page.getByTestId("hero-contact-links"), "home-hero-contact-links-loading.png", {
-          colorSchemes: [colorScheme],
-        });
       },
     );
   }

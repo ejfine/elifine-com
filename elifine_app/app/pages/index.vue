@@ -1,31 +1,33 @@
 <template>
-  <UPageHero
-    v-if="page"
-    data-testid="home-hero"
-    :description="page.description"
-    :ui="{ headline: 'flex justify-center', links: 'flex-col items-center' }"
-  >
-    <template #headline>
-      <UColorModeAvatar
-        class="size-18 ring ring-default ring-offset-3 ring-offset-(--ui-bg)"
-        :light="global.picture.light"
-        :dark="global.picture.dark"
-        :alt="global.picture.alt"
-      />
-    </template>
-    <template #title>
-      <MDC :value="page.title" tag="span" unwrap="p" />
-    </template>
-    <template #links>
-      <div data-testid="hero-contact-links" class="flex flex-wrap justify-center gap-2">
-        <ObfuscatedLink kind="scheduler" label="Book a call" />
-        <ObfuscatedLink kind="email" label="Email me" />
-      </div>
-      <div class="flex flex-wrap justify-center gap-4">
-        <UButton v-for="link of footer.links" :key="link.to" color="neutral" variant="ghost" v-bind="link" />
-      </div>
-    </template>
-  </UPageHero>
+  <UPage v-if="page">
+    <UPageHero
+      data-testid="home-hero"
+      :description="page.description"
+      :ui="{ headline: 'flex justify-center', links: 'flex-col items-center' }"
+    >
+      <template #headline>
+        <UColorModeAvatar
+          class="size-18 ring ring-default ring-offset-3 ring-offset-(--ui-bg)"
+          :light="global.picture.light"
+          :dark="global.picture.dark"
+          :alt="global.picture.alt"
+        />
+      </template>
+      <template #title>
+        <MDC :value="page.title" tag="span" unwrap="p" />
+      </template>
+      <template #links>
+        <div data-testid="hero-contact-links" class="flex flex-wrap justify-center gap-2">
+          <ObfuscatedLink kind="scheduler" label="Book a call" />
+          <ObfuscatedLink kind="email" label="Email me" />
+        </div>
+        <div class="flex flex-wrap justify-center gap-4">
+          <UButton v-for="link of footer.links" :key="link.to" color="neutral" variant="ghost" v-bind="link" />
+        </div>
+      </template>
+    </UPageHero>
+    <LandingWorkExperience :experience="page.experience" />
+  </UPage>
 </template>
 
 <script setup lang="ts">
