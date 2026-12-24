@@ -309,6 +309,9 @@ jobs:
     needs:
       - build-app-frontend
       - unit-test-infrastructure
+      - e2e-test-build
+      - unit-test-frontend
+      - test-compiled-frontend-dev
       - check-skip-duplicate
     if: needs.check-skip-duplicate.outputs.should-run == 'true'
     with:
@@ -326,6 +329,8 @@ jobs:
       SHOW_PREVIEW_COMMENT_ON_PR: ${{ github.event_name == 'pull_request' }}
       DOWNLOAD_ARTIFACT_NAME: app-frontend-static-assets
       DOWNLOAD_ARTIFACT_PATH: elifine_app/.output/public/
+      POST_DEPLOY_E2E_TEST_DIR: elifine_app
+      POST_DEPLOY_E2E_NODE_VERSION: 24.22.1
 
   pulumi-prod:
     uses: ./.github/workflows/pulumi-aws.yml
