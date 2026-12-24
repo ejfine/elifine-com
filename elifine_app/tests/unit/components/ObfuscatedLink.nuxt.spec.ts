@@ -1,5 +1,6 @@
 import { faker } from "@faker-js/faker";
 import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
+import { renderToString } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 import ObfuscatedLink from "~/components/ObfuscatedLink.vue";
 import type { copyToClipboard } from "~/utils/clipboard";
@@ -46,7 +47,22 @@ async function mountObfuscatedLink({
   };
 }
 
+async function renderPlaceholderOnServer({ kind, attrs }: { kind: ContactKind; attrs: { label: string } }) {
+  const container = document.createElement("div");
+  container.innerHTML = await renderToString(ObfuscatedLink, { props: { kind }, attrs });
+  return container.querySelector(`[data-testid="contact-placeholder-${kind}"]`);
+}
+
 describe("ObfuscatedLink", () => {
+  test("When rendered on the server with a label, Then the placeholder shows that label", async () => {
+    expect.hasAssertions();
+    const label = faker.lorem.sentence();
+
+    const placeholder = await renderPlaceholderOnServer({ kind: randomContactKind(), attrs: { label } });
+
+    expect(placeholder?.textContent).toBe(label);
+  });
+
   test("When mounted, Then it builds its link from its kind and the site's contact details", async () => {
     expect.hasAssertions();
     const kind = randomContactKind();
