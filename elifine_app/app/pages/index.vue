@@ -27,6 +27,7 @@
       </template>
     </UPageHero>
     <LandingWorkExperience :experience="page.experience" />
+    <LandingTestimonials :testimonials="page.testimonials" />
   </UPage>
 </template>
 
