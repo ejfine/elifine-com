@@ -2,6 +2,9 @@
   <UPage>
     <UPageSection>
       <UPageCard v-for="project in projects" :key="project.stem" :data-testid="`project-card-${project.stem}`">
+        <template #leading>
+          <span class="text-sm text-muted">{{ project.year }}</span>
+        </template>
         <template #title>
           <h2>{{ project.title }}</h2>
         </template>

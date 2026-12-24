@@ -18,5 +18,6 @@ test.describe("When visiting the projects page", () => {
       "I designed, integrated, and programmed a workcell to screen compounds across cells from a cohort of different donors.",
     );
     await expect(card.getByRole("listitem").filter({ hasText: "16-hour" })).toBeVisible();
+    await expect(card).toContainText("2017");
   });
 });

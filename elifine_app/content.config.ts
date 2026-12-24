@@ -55,6 +55,7 @@ export default defineContentConfig({
         title: z.string().nonempty(),
         description: z.string().nonempty(),
         highlights: z.array(z.string().nonempty()),
+        year: z.number().int(),
         url: z.string().nonempty(),
       }),
     }),
