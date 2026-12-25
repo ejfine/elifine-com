@@ -11,6 +11,8 @@ function spyOnConsoleLog({ githubActions }: { githubActions: "true" | undefined 
   return vi.spyOn(console, "log").mockReturnValue(undefined);
 }
 
+// A rare exception: test helpers don't normally get tests of their own, because a broken one makes the tests that use it
+// fail. If this one broke, every test would still pass while the contact details showed up in the public CI log.
 describe("maskInGitHubLog", () => {
   test("Given running in GitHub Actions, When called with several values, Then it prints GitHub's command for masking each one", () => {
     expect.hasAssertions();
