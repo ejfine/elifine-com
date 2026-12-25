@@ -273,11 +273,11 @@ def pulumi_program() -> None:
 
         # Copied by hand into the DNS record of each domain name in `aliases`, which stops working if this value changes.
         export("APP-CLOUDFRONT-DOMAIN-NAME", app_cloudfront.domain_name)
-        export("app-cloudfront-distribution-id", app_cloudfront.id)
+        export("-app-cloudfront-distribution-id", app_cloudfront.id)
         if custom_domain is not None and custom_domain.is_certificate_ready_to_attach:
-            export("app-url", f"https://{custom_domain.app_hostname}")
+            export("-app-url", f"https://{custom_domain.app_hostname}")
         else:
-            export("app-url", app_cloudfront.domain_name.apply(lambda domain_name: f"https://{domain_name}"))
+            export("-app-url", app_cloudfront.domain_name.apply(lambda domain_name: f"https://{domain_name}"))
         # the E2E suite waits for the deploy's invalidation to complete before testing the site
         e2e_testing.grant(
             policy_name="app-cloudfront-invalidation-read",
@@ -308,3 +308,5 @@ def pulumi_program() -> None:
             opts=ResourceOptions(depends_on=all_uploads),
         )
         export("-app-cloudfront-invalidation-id", invalidation.stdout)
+    else:
+        export("-app-url", app_website_bucket.website_url)

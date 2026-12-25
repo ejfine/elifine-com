@@ -300,6 +300,39 @@ jobs:
 
       - uses: ./.github/actions/confirm-git-tree-clean
 
+  ephemeral-test:
+    uses: ./.github/workflows/pulumi-aws.yml
+    permissions:
+      contents: write # needed for mutex
+      id-token: write # needed to assume OIDC roles (e.g. for downloading from CodeArtifact)
+      pull-requests: write # needed to potentially post the preview on the PR as a comment
+    needs:
+      - get-values
+      - build-app-frontend
+      - unit-test-infrastructure
+      - e2e-test-build
+      - unit-test-frontend
+      - test-compiled-frontend-dev
+      - check-skip-duplicate
+    if: needs.check-skip-duplicate.outputs.should-run == 'true' && (github.event_name == 'pull_request' || github.event_name == 'merge_group')
+    with:
+      AWS_REGION: us-east-1
+      PULUMI_STACK_NAME: test-${{ needs.get-values.outputs.pr-short-num }}
+      PYTHON_VERSION: 3.13.9
+      PROJECT_DIR: ./infrastructure
+      DEPLOY_SCRIPT_MODULE_NAME: infrastructure
+      PULUMI_PREVIEW: true
+      PREVIEW_ROLE_NAME: InfraPreview--elifine-com
+      PULUMI_UP: true
+      PULUMI_UP_ROLE_NAME: InfraDeploy--elifine-com
+      # TODO: also destroy the stack after a failed run, once pulumi-aws.yml can: https://github.com/LabAutomationAndScreening/copier-base-template/issues/362
+      PULUMI_DESTROY: true
+      AWS_ACCOUNT_ID: "527046445930"
+      DOWNLOAD_ARTIFACT_NAME: app-frontend-static-assets
+      DOWNLOAD_ARTIFACT_PATH: elifine_app/.output/public/
+      POST_DEPLOY_E2E_TEST_DIR: elifine_app
+      POST_DEPLOY_E2E_NODE_VERSION: 24.22.1
+
   pulumi-staging:
     uses: ./.github/workflows/pulumi-aws.yml
     permissions:
@@ -374,6 +407,7 @@ jobs:
     needs:
       - get-values
       - lint
+      - ephemeral-test
       - pulumi-staging
       - build-app-frontend
       - unit-test-infrastructure

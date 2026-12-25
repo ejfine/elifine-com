@@ -46,6 +46,10 @@ export default async function globalSetup(): Promise<void> {
   if (stackOutputs === undefined) {
     return;
   }
+  // Only a stack without CloudFront is served over plain HTTP, and it has no invalidation to wait for
+  if (stackOutput({ outputs: stackOutputs, name: "-app-url" }).startsWith("http://")) {
+    return;
+  }
   const credentials = await e2eTestingRoleCredentials({
     roleArn: stackOutput({ outputs: stackOutputs, name: "-e2e-testing-role-arn" }),
   });
@@ -55,7 +59,7 @@ export default async function globalSetup(): Promise<void> {
       maxWaitTime: INVALIDATION_MAX_WAIT_SECONDS,
     },
     {
-      DistributionId: stackOutput({ outputs: stackOutputs, name: "app-cloudfront-distribution-id" }),
+      DistributionId: stackOutput({ outputs: stackOutputs, name: "-app-cloudfront-distribution-id" }),
       Id: stackOutput({ outputs: stackOutputs, name: "-app-cloudfront-invalidation-id" }),
     },
   );

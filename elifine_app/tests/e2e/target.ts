@@ -2,9 +2,10 @@ import { readFileSync } from "node:fs";
 import { createServer } from "node:net";
 
 // E2E/VRT runs either against the locally served static build (default) or against an already-deployed site:
-// - E2E_STACK_OUTPUTS_FILE: the JSON from the deploy's `--outputs --json`. The suite targets the stack's app-url, and
-//   globalSetup waits for the deploy's CloudFront invalidation before any test runs (the post-deploy CI step).
-// - VRT_BASE_URL: any URL, overriding the stack's app-url. On its own it needs no AWS access, and nothing waits for
+// - E2E_STACK_OUTPUTS_FILE: the JSON from the deploy's `--outputs --json`. The suite targets the stack's -app-url, and
+//   globalSetup waits for the deploy's CloudFront invalidation, if it has one, before any test runs (the post-deploy
+//   CI step).
+// - VRT_BASE_URL: any URL, overriding the stack's -app-url. On its own it needs no AWS access, and nothing waits for
 //   an invalidation, e.g. for a quick check of production from a developer machine.
 const LOCAL_PORT_ENV = "E2E_STATIC_SERVER_PORT";
 
@@ -34,7 +35,7 @@ function resolveDeployedBaseUrl(): string | undefined {
   if (stackOutputs === undefined) {
     return undefined;
   }
-  return stackOutput({ outputs: stackOutputs, name: "app-url" });
+  return stackOutput({ outputs: stackOutputs, name: "-app-url" });
 }
 
 export const deployedBaseUrl = resolveDeployedBaseUrl();
