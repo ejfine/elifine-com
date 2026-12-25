@@ -5,7 +5,10 @@
 # You are welcome to make changes to this file in your repo if they are custom to your project,
 # but if the change should be shared with other projects, please backport it to the template repo.
 # =====================================================================================================
+# pragma: exclude file # only constants filled in from the copier answers
 APP_DOMAIN_NAME = "www.elifine.com"
 APP_DIRECTORY_NAME = "elifine_app"
-ATTACH_ACM_CERT_TO_CLOUDFRONT = True
+ATTACH_PRODUCTION_ACM_CERT_TO_CLOUDFRONT = True
 REDIRECT_BARE_DOMAIN_TO_APP_DOMAIN = True
+USE_STAGING_CUSTOM_DOMAIN = False
+ATTACH_STAGING_ACM_CERT_TO_CLOUDFRONT = False

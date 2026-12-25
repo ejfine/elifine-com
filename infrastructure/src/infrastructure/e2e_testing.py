@@ -1,3 +1,4 @@
+# pragma: exclude file # only wires IAM resources together
 from ephemeral_pulumi_deploy import append_resource_suffix
 from ephemeral_pulumi_deploy import common_tags
 from pulumi import ComponentResource

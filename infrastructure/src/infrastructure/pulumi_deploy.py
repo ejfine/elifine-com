@@ -5,6 +5,7 @@
 # You are welcome to make changes to this file in your repo if they are custom to your project,
 # but if the change should be shared with other projects, please backport it to the template repo.
 # =====================================================================================================
+# pragma: exclude file # only the deploy script's entry point, which a Pulumi preview runs
 import logging
 
 from ephemeral_pulumi_deploy import run_cli

@@ -12,7 +12,7 @@ fi
 cat >> ~/.aws/config <<EOF
 [profile development]
 sso_session = org
-sso_account_id = 161272226449
+sso_account_id = 527046445930
 sso_role_name = LowRiskAccountAdminAccess
 region = us-east-1
 

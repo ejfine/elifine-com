@@ -132,6 +132,39 @@ jobs:
       setup-node: true
       node-version: 24.22.1
 
+  unit-test-infrastructure:
+    needs:
+      - check-skip-duplicate
+      - changes
+      - lint
+    if: needs.check-skip-duplicate.outputs.should-run == 'true' && fromJSON(needs.changes.outputs.classes).code # the pulumi jobs need this one, so they are skipped along with it
+    timeout-minutes: 8
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install latest versions of python packages
+        uses: ./.github/actions/install_deps
+        with:
+          python-version: 3.13.9
+          skip-installing-ssm-plugin-manager: true
+          skip-installing-pulumi-cli: true
+
+      - name: Unit test
+        run: uv --directory=infrastructure run pytest tests/unit --durations=5 --cov-config=../.config/.coveragerc
+
+      - name: Upload test coverage on failure
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: infrastructure-test-coverage
+          path: infrastructure/coverage-report-pytest
+          if-no-files-found: error
+          retention-days: 5
+
   unit-test-frontend:
     name: Unit Test Frontend
     needs:
@@ -267,14 +300,48 @@ jobs:
 
       - uses: ./.github/actions/confirm-git-tree-clean
 
-  pulumi-prod:
+  pulumi-staging:
     uses: ./.github/workflows/pulumi-aws.yml
+    permissions:
+      contents: write # needed for mutex
+      id-token: write # needed to assume OIDC roles (e.g. for downloading from CodeArtifact)
+      pull-requests: write # needed to potentially post the preview on the PR as a comment
     needs:
       - build-app-frontend
+      - unit-test-infrastructure
       - e2e-test-build
       - unit-test-frontend
       - test-compiled-frontend-dev
       - check-skip-duplicate
+    if: needs.check-skip-duplicate.outputs.should-run == 'true'
+    with:
+      AWS_REGION: us-east-1
+      PULUMI_STACK_NAME: staging
+      PYTHON_VERSION: 3.13.9
+      PROJECT_DIR: ./infrastructure
+      DEPLOY_SCRIPT_MODULE_NAME: infrastructure
+      DEPLOY_SCRIPT_NAME: pulumi_deploy
+      PULUMI_PREVIEW: true
+      PREVIEW_ROLE_NAME: InfraPreview--elifine-com
+      PULUMI_UP: ${{ github.ref == 'refs/heads/main' }}
+      PULUMI_UP_ROLE_NAME: InfraDeploy--elifine-com
+      AWS_ACCOUNT_ID: "215050228396"
+      SHOW_PREVIEW_COMMENT_ON_PR: ${{ github.event_name == 'pull_request' }}
+      DOWNLOAD_ARTIFACT_NAME: app-frontend-static-assets
+      DOWNLOAD_ARTIFACT_PATH: elifine_app/.output/public/
+      POST_DEPLOY_E2E_TEST_DIR: elifine_app
+      POST_DEPLOY_E2E_NODE_VERSION: 24.22.1
+
+  pulumi-prod:
+    uses: ./.github/workflows/pulumi-aws.yml
+    needs:
+      - build-app-frontend
+      - unit-test-infrastructure
+      - e2e-test-build
+      - unit-test-frontend
+      - test-compiled-frontend-dev
+      - check-skip-duplicate
+      - pulumi-staging
     if: needs.check-skip-duplicate.outputs.should-run == 'true' && (github.event_name == 'pull_request' || github.event_name == 'merge_group' || github.ref == 'refs/heads/main')
     permissions:
       id-token: write # needed to assume OIDC roles (e.g. for downloading from CodeArtifact)
@@ -307,7 +374,9 @@ jobs:
     needs:
       - get-values
       - lint
+      - pulumi-staging
       - build-app-frontend
+      - unit-test-infrastructure
       - e2e-test-build
       - unit-test-frontend
       - test-compiled-frontend-dev
