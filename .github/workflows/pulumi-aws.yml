@@ -140,6 +140,7 @@ jobs:
       stack-outputs: ${{ steps.pulumi-up.outputs.stack-outputs }}
     env:
       IAC_GITHUB_API_TOKENS: ${{ secrets.iac-github-api-tokens }} # only used in non-enterprise situations when not using full fledged Secrets Manager
+      PULUMI_SKIP_CHECKPOINTS: ${{ inputs.PULUMI_DESTROY }} # save the state once, when each operation ends, instead of twice per resource, which is most of the time an S3 backend takes. If the runner dies partway the state is lost, so only do it for stacks this workflow destroys
     steps:
       - name: Require a Node version for the post-deploy E2E tests
         # without one, install_deps skips Node and the E2E step would fail only after the deploy
