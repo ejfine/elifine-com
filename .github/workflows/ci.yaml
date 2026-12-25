@@ -326,7 +326,8 @@ jobs:
       PULUMI_UP: true
       PULUMI_UP_ROLE_NAME: InfraDeploy--elifine-com
       # TODO: also destroy the stack after a failed run, once pulumi-aws.yml can: https://github.com/LabAutomationAndScreening/copier-base-template/issues/362
-      PULUMI_DESTROY: true
+      PULUMI_DESTROY_BEFORE: true
+      PULUMI_DESTROY_AFTER: true
       SKIP_PULUMI_CHECKPOINTS: true # every file of the site is a resource, so saving the state around each one took most of this job's time
       AWS_ACCOUNT_ID: "527046445930"
       DOWNLOAD_ARTIFACT_NAME: app-frontend-static-assets
