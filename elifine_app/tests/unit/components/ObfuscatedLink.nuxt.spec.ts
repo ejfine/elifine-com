@@ -5,22 +5,16 @@ import { describe, expect, test, vi } from "vitest";
 import ObfuscatedLink from "~/components/ObfuscatedLink.vue";
 import type { copyToClipboard } from "~/utils/clipboard";
 import type { ContactKind, ContactLink, contactLink } from "~/utils/contact";
+import { CONTACT_DETAILS } from "~/utils/contact-details";
 
 const { contactLinkMock, copyToClipboardMock } = vi.hoisted(() => ({
   contactLinkMock: vi.fn<typeof contactLink>(),
   copyToClipboardMock: vi.fn<typeof copyToClipboard>(),
 }));
-// random, because a failing assertion prints them into the CI log of this public repository
-const stubContactDetails = await vi.hoisted(async () => {
-  const { randomContactDetails } = await import("../helpers/contact-details");
-  return randomContactDetails();
-});
 // eslint-disable-next-line vitest/require-hook -- mockNuxtImport compiles to a hoisted vi.mock and must run at module scope
 mockNuxtImport("contactLink", () => contactLinkMock);
 // eslint-disable-next-line vitest/require-hook -- mockNuxtImport compiles to a hoisted vi.mock and must run at module scope
 mockNuxtImport("copyToClipboard", () => copyToClipboardMock);
-// eslint-disable-next-line vitest/require-hook -- mockNuxtImport compiles to a hoisted vi.mock and must run at module scope
-mockNuxtImport("CONTACT_DETAILS", () => stubContactDetails);
 
 function randomContactKind(): ContactKind {
   return faker.helpers.arrayElement<ContactKind>(["email", "scheduler"]);
@@ -73,7 +67,15 @@ describe("ObfuscatedLink", () => {
 
     await mountObfuscatedLink({ kind });
 
-    expect(contactLinkMock).toHaveBeenCalledExactlyOnceWith({ kind, details: stubContactDetails });
+    expect(contactLinkMock).toHaveBeenCalledTimes(1);
+    const passed = contactLinkMock.mock.calls[0]?.[0];
+    // compared outside the matcher, which would print the contact details into this public repository's CI log on failure
+    const passesEmail = passed?.details.email === CONTACT_DETAILS.email;
+    const passesSchedulerUrl = passed?.details.schedulerUrl === CONTACT_DETAILS.schedulerUrl;
+
+    expect(passed?.kind).toBe(kind);
+    expect(passesEmail, "It passes the site's email address").toBe(true);
+    expect(passesSchedulerUrl, "It passes the site's scheduler link").toBe(true);
   });
 
   test("Given contactLink returns a link that opens in a new tab, When mounted, Then the link shows its text and goes to its href in a new tab", async () => {
