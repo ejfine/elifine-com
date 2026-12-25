@@ -4,6 +4,8 @@ import {
   waitUntilInvalidationCompleted,
 } from "@aws-sdk/client-cloudfront";
 import { AssumeRoleCommand, GetCallerIdentityCommand, STSClient } from "@aws-sdk/client-sts";
+import { maskInGitHubLog } from "./helpers/github-log-masks";
+import { CONTACT_EMAIL, SCHEDULER_LINK } from "./site/contact-details";
 import { stackOutput, stackOutputs } from "./target";
 
 // CloudFront's API is served only from us-east-1, wherever the stack lives. IAM roles are global, so STS there works too.
@@ -38,6 +40,9 @@ async function e2eTestingRoleCredentials({
 }
 
 export default async function globalSetup(): Promise<void> {
+  // Playwright's own failure messages include the address of any link or request that failed, and this repository's CI
+  // logs are public.
+  maskInGitHubLog([CONTACT_EMAIL, SCHEDULER_LINK]);
   if (stackOutputs === undefined) {
     return;
   }

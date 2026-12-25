@@ -7,9 +7,6 @@ import type { copyToClipboard } from "~/utils/clipboard";
 import type { ContactKind, ContactLink, contactLink } from "~/utils/contact";
 import { CONTACT_DETAILS } from "~/utils/contact-details";
 
-// TODO: when the contactLink call assertion fails, its diff prints the real contact details into the CI log of this public
-// repository; stub CONTACT_DETAILS with random details via mockNuxtImport instead.
-
 const { contactLinkMock, copyToClipboardMock } = vi.hoisted(() => ({
   contactLinkMock: vi.fn<typeof contactLink>(),
   copyToClipboardMock: vi.fn<typeof copyToClipboard>(),
@@ -70,7 +67,15 @@ describe("ObfuscatedLink", () => {
 
     await mountObfuscatedLink({ kind });
 
-    expect(contactLinkMock).toHaveBeenCalledExactlyOnceWith({ kind, details: CONTACT_DETAILS });
+    expect(contactLinkMock).toHaveBeenCalledTimes(1);
+    const passed = contactLinkMock.mock.calls[0]?.[0];
+    // compared outside the matcher, which would print the contact details into this public repository's CI log on failure
+    const passesEmail = passed?.details.email === CONTACT_DETAILS.email;
+    const passesSchedulerUrl = passed?.details.schedulerUrl === CONTACT_DETAILS.schedulerUrl;
+
+    expect(passed?.kind).toBe(kind);
+    expect(passesEmail, "It passes the site's email address").toBe(true);
+    expect(passesSchedulerUrl, "It passes the site's scheduler link").toBe(true);
   });
 
   test("Given contactLink returns a link that opens in a new tab, When mounted, Then the link shows its text and goes to its href in a new tab", async () => {

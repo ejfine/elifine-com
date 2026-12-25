@@ -6,9 +6,16 @@ import { deployedBaseUrl } from "../target";
 import { CONTACT_EMAIL, SCHEDULER_LINK } from "./contact-details";
 import { PAGE_ROUTES } from "./routes";
 
-// TODO: when a leak is found, the failure message prints the leaked email address or scheduler link into the CI log of
-// this public repository; report which detail leaked instead of its value.
-const FORBIDDEN_IN_PAGE_SOURCE = [CONTACT_EMAIL, SCHEDULER_LINK];
+const FORBIDDEN_IN_PAGE_SOURCE = [
+  { name: "email address", value: CONTACT_EMAIL },
+  { name: "scheduler link", value: SCHEDULER_LINK },
+];
+
+// Returns names, because a failing assertion prints them into the CI log of this public repository.
+function namesOfLeakedDetails(source: string): string[] {
+  const lowerCaseSource = source.toLowerCase();
+  return FORBIDDEN_IN_PAGE_SOURCE.filter(({ value }) => lowerCaseSource.includes(value)).map(({ name }) => name);
+}
 
 const localBuildDir = fileURLToPath(new URL("../../../.output/public", import.meta.url));
 
@@ -24,10 +31,10 @@ test.describe("When fetching the raw HTML of a page", () => {
     test(`Then ${route} does not contain contact details in its source`, async ({ request }) => {
       const response = await request.get(route);
 
-      const html = (await response.text()).toLowerCase();
+      const html = await response.text();
 
       expect(response.ok()).toBe(true);
-      expect(FORBIDDEN_IN_PAGE_SOURCE.filter((contactDetail) => html.includes(contactDetail))).toEqual([]);
+      expect(namesOfLeakedDetails(html)).toEqual([]);
     });
   }
 });
@@ -43,10 +50,8 @@ test("When reading every file of the built site, Then none contains contact deta
 
   const leaks = await Promise.all(
     filePaths.map(async (filePath) => {
-      const content = (await readFile(filePath, "latin1")).toLowerCase();
-      return FORBIDDEN_IN_PAGE_SOURCE.filter((contactDetail) => content.includes(contactDetail)).map(
-        (contactDetail) => `${path.relative(dir, filePath)}: ${contactDetail}`,
-      );
+      const content = await readFile(filePath, "latin1");
+      return namesOfLeakedDetails(content).map((name) => `${path.relative(dir, filePath)}: ${name}`);
     }),
   );
 
