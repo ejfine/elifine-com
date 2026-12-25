@@ -107,6 +107,8 @@ export default defineConfig({
       seed: fakerSeed,
     },
     root: ".",
+    // a failing test can print the contact details, and this repository's CI logs are public
+    globalSetup: [fileURLToPath(new URL("./tests/setup/mask-contact-details.ts", import.meta.url))],
     projects: [unitNuxtProject, unitDomProject, unitNodeProject, compiledProject],
     coverage: {
       provider: "istanbul",
