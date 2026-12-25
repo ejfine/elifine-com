@@ -1,10 +1,6 @@
-import { faker } from "@faker-js/faker";
 import { describe, expect, test } from "vitest";
-import { type ContactDetails, contactLink } from "~/utils/contact";
-
-function randomContactDetails(): ContactDetails {
-  return { email: faker.internet.email(), schedulerUrl: faker.internet.url() };
-}
+import { contactLink } from "~/utils/contact";
+import { randomContactDetails } from "../helpers/contact-details";
 
 describe("contactLink", () => {
   test("When called with the email kind, Then it is a mailto link labeled with the email address that opens in the same tab", () => {

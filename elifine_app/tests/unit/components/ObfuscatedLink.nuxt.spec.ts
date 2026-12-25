@@ -5,19 +5,22 @@ import { describe, expect, test, vi } from "vitest";
 import ObfuscatedLink from "~/components/ObfuscatedLink.vue";
 import type { copyToClipboard } from "~/utils/clipboard";
 import type { ContactKind, ContactLink, contactLink } from "~/utils/contact";
-import { CONTACT_DETAILS } from "~/utils/contact-details";
-
-// TODO: when the contactLink call assertion fails, its diff prints the real contact details into the CI log of this public
-// repository; stub CONTACT_DETAILS with random details via mockNuxtImport instead.
 
 const { contactLinkMock, copyToClipboardMock } = vi.hoisted(() => ({
   contactLinkMock: vi.fn<typeof contactLink>(),
   copyToClipboardMock: vi.fn<typeof copyToClipboard>(),
 }));
+// random, because a failing assertion prints them into the CI log of this public repository
+const stubContactDetails = await vi.hoisted(async () => {
+  const { randomContactDetails } = await import("../helpers/contact-details");
+  return randomContactDetails();
+});
 // eslint-disable-next-line vitest/require-hook -- mockNuxtImport compiles to a hoisted vi.mock and must run at module scope
 mockNuxtImport("contactLink", () => contactLinkMock);
 // eslint-disable-next-line vitest/require-hook -- mockNuxtImport compiles to a hoisted vi.mock and must run at module scope
 mockNuxtImport("copyToClipboard", () => copyToClipboardMock);
+// eslint-disable-next-line vitest/require-hook -- mockNuxtImport compiles to a hoisted vi.mock and must run at module scope
+mockNuxtImport("CONTACT_DETAILS", () => stubContactDetails);
 
 function randomContactKind(): ContactKind {
   return faker.helpers.arrayElement<ContactKind>(["email", "scheduler"]);
@@ -70,7 +73,7 @@ describe("ObfuscatedLink", () => {
 
     await mountObfuscatedLink({ kind });
 
-    expect(contactLinkMock).toHaveBeenCalledExactlyOnceWith({ kind, details: CONTACT_DETAILS });
+    expect(contactLinkMock).toHaveBeenCalledExactlyOnceWith({ kind, details: stubContactDetails });
   });
 
   test("Given contactLink returns a link that opens in a new tab, When mounted, Then the link shows its text and goes to its href in a new tab", async () => {
