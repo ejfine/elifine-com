@@ -78,6 +78,11 @@ on:
         required: false
         default: false
         type: boolean
+      SKIP_PULUMI_CHECKPOINTS:
+        description: 'Save the Pulumi state once, when each operation ends, instead of before and after every resource. Much faster for a stack with many resources, but if the runner dies partway, whatever it created is missing from the state and has to be deleted by hand. Only allowed with PULUMI_DESTROY'
+        required: false
+        default: false
+        type: boolean
       PULUMI_STACK_NAME:
         required: true
         type: string
@@ -140,7 +145,15 @@ jobs:
       stack-outputs: ${{ steps.pulumi-up.outputs.stack-outputs }}
     env:
       IAC_GITHUB_API_TOKENS: ${{ secrets.iac-github-api-tokens }} # only used in non-enterprise situations when not using full fledged Secrets Manager
+      PULUMI_SKIP_CHECKPOINTS: ${{ inputs.SKIP_PULUMI_CHECKPOINTS }}
     steps:
+      - name: Allow skipping checkpoints only on a stack that gets destroyed
+        # losing the state of a long-lived stack would leave its resources unmanaged
+        if: ${{ inputs.SKIP_PULUMI_CHECKPOINTS && !inputs.PULUMI_DESTROY }}
+        run: |
+          echo "::error::SKIP_PULUMI_CHECKPOINTS is set, so PULUMI_DESTROY must be set too"
+          exit 1
+
       - name: Require a Node version for the post-deploy E2E tests
         # without one, install_deps skips Node and the E2E step would fail only after the deploy
         if: ${{ inputs.POST_DEPLOY_E2E_TEST_DIR != '' && inputs.POST_DEPLOY_E2E_NODE_VERSION == '' }}
