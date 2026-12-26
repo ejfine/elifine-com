@@ -39,6 +39,21 @@ async function e2eTestingRoleCredentials({
 }
 
 export default async function globalSetup(): Promise<void> {
+  // TEMPORARY, reverted in the next commit: shows what the test process can still see (names only) and who it runs as
+  if (process.env.CI === "true" && stackOutputs !== undefined) {
+    const removed = [
+      "ACTIONS_ID_TOKEN_REQUEST_URL",
+      "ACTIONS_ID_TOKEN_REQUEST_TOKEN",
+      "IAC_GITHUB_API_TOKENS",
+      "GITHUB_TOKEN",
+      "GH_TOKEN",
+    ];
+    const names = Object.keys(process.env);
+    console.log(`PROOF still visible: ${JSON.stringify(names.filter((name) => removed.includes(name)))}`);
+    console.log(`PROOF AWS and ACTIONS names: ${JSON.stringify(names.filter((name) => /^(AWS|ACTIONS)_/.test(name)))}`);
+    const identity = await new STSClient({ region: AWS_API_REGION }).send(new GetCallerIdentityCommand({}));
+    console.log(`PROOF runs as: ${identity.Arn}`);
+  }
   // Playwright's own failure messages include the address of any link or request that failed, and this repository's CI
   // logs are public.
   maskInGitHubLog([CONTACT_EMAIL, SCHEDULER_LINK]);
