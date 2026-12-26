@@ -331,7 +331,7 @@ jobs:
       SKIP_PULUMI_CHECKPOINTS: true # every file of the site is a resource, so saving the state around each one took most of this job's time
       AWS_ACCOUNT_ID: "527046445930"
       DOWNLOAD_ARTIFACT_NAME: app-frontend-static-assets
-      DOWNLOAD_ARTIFACT_PATH: /home/runner/work/elifine-com/elifine-com/elifine_app/.output/public/ # TEMPORARY, reverted in the next commit: proves that an absolute path works
+      DOWNLOAD_ARTIFACT_PATH: elifine_app/.output/public/
       POST_DEPLOY_E2E_TEST_DIR: elifine_app
       POST_DEPLOY_E2E_NODE_VERSION: 24.22.1
 
