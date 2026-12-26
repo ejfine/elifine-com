@@ -102,7 +102,7 @@ on:
         default: ''
         type: string
       DOWNLOAD_ARTIFACT_PATH:
-        description: 'Path to extract the downloaded artifact to. Use an absolute path outside the checkout, such as /tmp/<name>: an empty path extracts into the workspace, and the clean git tree check at the end of the job then fails on any file .gitignore does not cover.'
+        description: 'Path to extract the downloaded artifact to: absolute, such as /tmp/<name>, or relative to the workspace, such as tmp/<name>. An empty path extracts into the workspace root. The clean git tree check at the end of the job fails on any file extracted into the checkout that .gitignore does not cover.'
         required: false
         default: ''
         type: string
@@ -259,7 +259,9 @@ jobs:
           printf '%s' "$STACK_OUTPUTS" > "$E2E_STACK_OUTPUTS_FILE"
           # the suite skips its byte-for-byte artifact comparison when this is unset, so set it only when an artifact was downloaded
           if [ -n "$DOWNLOAD_ARTIFACT_PATH" ]; then
-            export EXPECTED_STATIC_ASSETS_DIR="$GITHUB_WORKSPACE/$DOWNLOAD_ARTIFACT_PATH"
+            # the path can be absolute or relative to the workspace, and the suite runs from its own directory, so always give it an absolute one
+            EXPECTED_STATIC_ASSETS_DIR=$(realpath "$DOWNLOAD_ARTIFACT_PATH")
+            export EXPECTED_STATIC_ASSETS_DIR
           fi
           pnpm --dir=${{ inputs.POST_DEPLOY_E2E_TEST_DIR }} test-e2e
 
