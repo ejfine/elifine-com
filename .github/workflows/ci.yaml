@@ -325,7 +325,7 @@ jobs:
       PREVIEW_ROLE_NAME: InfraPreview--elifine-com
       PULUMI_UP: true
       PULUMI_UP_ROLE_NAME: InfraDeploy--elifine-com
-      # TODO: also destroy the stack after a failed run, once pulumi-aws.yml can: https://github.com/LabAutomationAndScreening/copier-base-template/issues/362
+      # TODO: a failed run leaves the stack up on purpose, for debugging. Destroy it once the PR merges
       PULUMI_DESTROY_BEFORE: true
       PULUMI_DESTROY_AFTER: true
       SKIP_PULUMI_CHECKPOINTS: true # every file of the site is a resource, so saving the state around each one took most of this job's time
