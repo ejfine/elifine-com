@@ -19,8 +19,9 @@ PULUMI_AUTONAME_SUFFIX_LENGTH = 8  # a dash and 7 random characters
 class E2eTesting(ComponentResource):
     """The IAM role the end-to-end test suite assumes when it runs against a deployed stack.
 
-    The suite runs inside the CI deploy job (as the deploy role) or on a developer's machine, and swaps to this role
-    so it can only do what each resource explicitly grants it through `grant`, never what the broad deploy role can.
+    The CI deploy job assumes this role before it starts the suite, and on a developer's machine the suite swaps to it
+    itself. Either way it can only do what each resource explicitly grants it through `grant`, never what the broad
+    deploy role can.
     """
 
     def __init__(self, *, aws_account_id: str, deploy_role_name: str) -> None:

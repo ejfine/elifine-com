@@ -13,9 +13,8 @@ const AWS_API_REGION = "us-east-1";
 // A full-site invalidation usually completes in a few minutes; allow well beyond that before failing the run
 const INVALIDATION_MAX_WAIT_SECONDS = 15 * 60;
 
-// The ambient credentials are usually the broad CI deploy role or a developer's own, so swap to the stack's
-// E2E testing role, which can do only what the stack granted it. Returning undefined keeps the ambient credentials,
-// for when they already are that role.
+// In CI the ambient credentials already are the stack's E2E testing role, which can do only what the stack granted it:
+// returning undefined keeps them. On a developer's machine they are the developer's own, so swap to that role.
 async function e2eTestingRoleCredentials({
   roleArn,
 }: {
