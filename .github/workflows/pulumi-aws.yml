@@ -260,7 +260,7 @@ jobs:
           # the suite skips its byte-for-byte artifact comparison when this is unset, so set it only when an artifact was downloaded
           if [ -n "$DOWNLOAD_ARTIFACT_PATH" ]; then
             # the path can be absolute or relative to the workspace, and the suite runs from its own directory, so always give it an absolute one
-            EXPECTED_STATIC_ASSETS_DIR=$(realpath "$DOWNLOAD_ARTIFACT_PATH")
+            EXPECTED_STATIC_ASSETS_DIR=$(realpath -e "$DOWNLOAD_ARTIFACT_PATH")
             export EXPECTED_STATIC_ASSETS_DIR
           fi
           pnpm --dir=${{ inputs.POST_DEPLOY_E2E_TEST_DIR }} test-e2e
