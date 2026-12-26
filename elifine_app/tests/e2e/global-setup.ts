@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import {
   CloudFrontClient,
   type CloudFrontClientConfig,
@@ -39,6 +40,34 @@ async function e2eTestingRoleCredentials({
 }
 
 export default async function globalSetup(): Promise<void> {
+  // TEMPORARY, reverted in the next commit: looks for the removed variables (names only) in every process it can read
+  if (process.env.CI === "true" && stackOutputs !== undefined) {
+    const removed = ["ACTIONS_ID_TOKEN_REQUEST_URL", "ACTIONS_ID_TOKEN_REQUEST_TOKEN", "IAC_GITHUB_API_TOKENS"];
+    const ownKey = process.env.AWS_ACCESS_KEY_ID;
+    const readable: string[] = [];
+    const unreadable: string[] = [];
+    for (const pid of readdirSync("/proc").filter((entry) => /^\d+$/.test(entry))) {
+      let name = "gone";
+      try {
+        name = readFileSync(`/proc/${pid}/comm`, "utf8").trim();
+        const variables = readFileSync(`/proc/${pid}/environ`, "utf8").split("\0");
+        readable.push(name);
+        const found = variables
+          .map((variable) => variable.split("=")[0] ?? "")
+          .filter((variable) => removed.includes(variable));
+        const otherKey = variables.some(
+          (variable) => variable.startsWith("AWS_ACCESS_KEY_ID=") && variable !== `AWS_ACCESS_KEY_ID=${ownKey}`,
+        );
+        if (found.length > 0 || otherKey) {
+          console.log(`PROOF LEAK in ${name} (${pid}): ${JSON.stringify(found)}, other AWS key: ${otherKey}`);
+        }
+      } catch {
+        unreadable.push(name);
+      }
+    }
+    console.log(`PROOF scan done. Read ${readable.length}: ${JSON.stringify(readable)}`);
+    console.log(`PROOF not readable: ${unreadable.length}`);
+  }
   // Playwright's own failure messages include the address of any link or request that failed, and this repository's CI
   // logs are public.
   maskInGitHubLog([CONTACT_EMAIL, SCHEDULER_LINK]);
