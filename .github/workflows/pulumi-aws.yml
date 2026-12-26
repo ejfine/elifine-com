@@ -292,7 +292,8 @@ jobs:
             export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
           fi
 
-          pnpm --dir=${{ inputs.POST_DEPLOY_E2E_TEST_DIR }} test-e2e
+          # exec, because the tests could still read this shell's original environment, unset or not, for as long as it runs
+          exec pnpm --dir=${{ inputs.POST_DEPLOY_E2E_TEST_DIR }} test-e2e
 
       - name: Upload Playwright report on E2E failure
         if: ${{ failure() && steps.e2e-test.outcome == 'failure' }}
