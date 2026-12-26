@@ -15,6 +15,16 @@ Multi-step workflows are defined as [Task](https://taskfile.dev) tasks. Run `tas
 - To start a local development server (accessible at localhost:3000): `pnpm --dir=elifine_app dev`
 - To generate the production build to prepare for deployment to the cloud: `pnpm --dir=elifine_app generate`
 
+## End-to-end tests
+- Against a fresh local build: `pnpm --dir=elifine_app test-e2e`
+- Against any deployed URL: `VRT_BASE_URL=https://www.elifine.com pnpm --dir=elifine_app test-e2e`
+- Against a deployed stack, with all of its stack outputs available to the tests:
+  1. Log in to the stack's AWS account, and set `AWS_PROFILE` to a profile for it: `development` for a `test-<PR number>` stack. In the devcontainer it is `localstack` until you change it.
+  2. `uv --directory=./infrastructure run python -m infrastructure.pulumi_deploy --stack=<stack> --outputs --json > /tmp/stack-outputs.json`
+  3. `E2E_STACK_OUTPUTS_FILE=/tmp/stack-outputs.json pnpm --dir=elifine_app test-e2e`
+
+Only the last one needs AWS. A test that calls AWS runs as the stack's E2E testing role, so grant that role what the test needs with `e2e_testing.grant` in `infrastructure/src/infrastructure/program.py`.
+
 ## Infrastructure Deployments
 Run a Pulumi Preview: `uv --directory=./infrastructure run python -m infrastructure.pulumi_deploy --stack=dev`
 Deploy the dev stack: `uv --directory=./infrastructure run python -m infrastructure.pulumi_deploy --stack=dev --up`
