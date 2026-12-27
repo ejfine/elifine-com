@@ -23,7 +23,7 @@ function builtSiteDir(): string | undefined {
   if (deployedBaseUrl === undefined) {
     return localBuildDir;
   }
-  return process.env.EXPECTED_STATIC_ASSETS_DIR;
+  return process.env.E2E_ARTIFACT_DIR;
 }
 
 test.describe("When fetching the raw HTML of a page", () => {
@@ -42,7 +42,7 @@ test.describe("When fetching the raw HTML of a page", () => {
 test("When reading every file of the built site, Then none contains contact details", async () => {
   const dir = builtSiteDir();
   if (dir === undefined) {
-    test.skip(true, "Set EXPECTED_STATIC_ASSETS_DIR to scan the build artifact of a deployed site");
+    test.skip(true, "Set E2E_ARTIFACT_DIR to scan the build artifact of a deployed site");
     return;
   }
   const entries = await readdir(dir, { recursive: true, withFileTypes: true });
