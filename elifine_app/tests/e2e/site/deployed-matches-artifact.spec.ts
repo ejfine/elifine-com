@@ -7,7 +7,7 @@ import { deployedBaseUrl } from "../target";
 
 const INDEX_FILE_NAME = "index.html";
 
-const expectedStaticAssetsDir = process.env.EXPECTED_STATIC_ASSETS_DIR;
+const expectedStaticAssetsDir = process.env.E2E_ARTIFACT_DIR;
 
 type Mismatch = { urlPath: string; expectedSha256: string; actualStatus: number; actualSha256: string };
 
@@ -53,10 +53,7 @@ test("Given a deployed site and the build artifact it was deployed from, When re
   request,
 }) => {
   if (deployedBaseUrl === undefined || expectedStaticAssetsDir === undefined) {
-    test.skip(
-      true,
-      "Set VRT_BASE_URL and EXPECTED_STATIC_ASSETS_DIR to compare a deployed site with its build artifact",
-    );
+    test.skip(true, "Set VRT_BASE_URL and E2E_ARTIFACT_DIR to compare a deployed site with its build artifact");
     return;
   }
   const relativeFilePaths = await listFilesRelativeTo({ dir: expectedStaticAssetsDir });
