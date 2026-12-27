@@ -332,8 +332,8 @@ jobs:
       AWS_ACCOUNT_ID: "527046445930"
       DOWNLOAD_ARTIFACT_NAME: app-frontend-static-assets
       DOWNLOAD_ARTIFACT_PATH: elifine_app/.output/public/
-      POST_DEPLOY_E2E_TEST_DIR: elifine_app
-      POST_DEPLOY_E2E_NODE_VERSION: 24.22.1
+      E2E_TEST_DIR: elifine_app
+      E2E_NODE_VERSION: 24.22.1
 
   pulumi-staging:
     uses: ./.github/workflows/pulumi-aws.yml
@@ -364,8 +364,8 @@ jobs:
       SHOW_PREVIEW_COMMENT_ON_PR: ${{ github.event_name == 'pull_request' }}
       DOWNLOAD_ARTIFACT_NAME: app-frontend-static-assets
       DOWNLOAD_ARTIFACT_PATH: elifine_app/.output/public/
-      POST_DEPLOY_E2E_TEST_DIR: elifine_app
-      POST_DEPLOY_E2E_NODE_VERSION: 24.22.1
+      E2E_TEST_DIR: elifine_app
+      E2E_NODE_VERSION: 24.22.1
 
   pulumi-prod:
     uses: ./.github/workflows/pulumi-aws.yml
@@ -396,8 +396,8 @@ jobs:
       SHOW_PREVIEW_COMMENT_ON_PR: ${{ github.event_name == 'pull_request' }}
       DOWNLOAD_ARTIFACT_NAME: app-frontend-static-assets
       DOWNLOAD_ARTIFACT_PATH: elifine_app/.output/public/
-      POST_DEPLOY_E2E_TEST_DIR: elifine_app
-      POST_DEPLOY_E2E_NODE_VERSION: 24.22.1
+      E2E_TEST_DIR: elifine_app
+      E2E_NODE_VERSION: 24.22.1
 
   confirm-on-tagged-copier-template:
     if: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
