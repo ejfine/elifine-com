@@ -307,7 +307,7 @@ jobs:
   ephemeral-test:
     uses: ./.github/workflows/pulumi-aws.yml
     permissions:
-      contents: write # needed for mutex
+      contents: read # needed to check out the code
       id-token: write # needed to assume OIDC roles (e.g. for downloading from CodeArtifact)
       pull-requests: write # needed to potentially post the preview on the PR as a comment
     needs:
@@ -342,7 +342,7 @@ jobs:
   pulumi-staging:
     uses: ./.github/workflows/pulumi-aws.yml
     permissions:
-      contents: write # needed for mutex
+      contents: read # needed to check out the code
       id-token: write # needed to assume OIDC roles (e.g. for downloading from CodeArtifact)
       pull-requests: write # needed to potentially post the preview on the PR as a comment
     needs:
@@ -384,7 +384,7 @@ jobs:
     if: needs.check-skip-duplicate.outputs.should-run == 'true' && (github.event_name == 'pull_request' || github.event_name == 'merge_group' || github.ref == 'refs/heads/main')
     permissions:
       id-token: write # needed to assume OIDC roles (e.g. for downloading from CodeArtifact)
-      contents: write # needed for mutex
+      contents: read # needed to check out the code
       pull-requests: write # needed to potentially post the preview on the PR as a comment
     with:
       AWS_REGION: us-east-1
