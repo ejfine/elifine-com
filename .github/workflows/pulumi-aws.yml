@@ -91,7 +91,7 @@ on:
         required: false
         default: '.'
         type: string
-      ADDITIONAL_MUTEX_SUFFIX:
+      ADDITIONAL_LOCK_SUFFIX:
         description: 'additional text to add on to the name of the stack lock to determine more specific locking beyond just the stack name'
         required: false
         default: ''
@@ -138,7 +138,7 @@ permissions:
 jobs:
   pulumi:
     concurrency: # one job at a time per stack. Previews wait too, since one that ran during a deploy would show a half-finished state
-      group: pulumi-${{ inputs.PULUMI_STACK_NAME }}-${{ inputs.ADDITIONAL_MUTEX_SUFFIX }}
+      group: pulumi-${{ inputs.PULUMI_STACK_NAME }}-${{ inputs.ADDITIONAL_LOCK_SUFFIX }}
       queue: max
     runs-on: ubuntu-24.04
     timeout-minutes: 90
