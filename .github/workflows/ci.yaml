@@ -132,7 +132,7 @@ jobs:
       contents: read # needed to check out the code
       id-token: write # needed to assume OIDC roles (e.g. for downloading from CodeArtifact)
     with:
-      python-version: 3.13.9
+      python-version: 3.13.18
       setup-node: true
       node-version: 24.22.1
 
@@ -153,7 +153,7 @@ jobs:
       - name: Install latest versions of python packages
         uses: ./.github/actions/install_deps
         with:
-          python-version: 3.13.9
+          python-version: 3.13.18
           skip-installing-ssm-plugin-manager: true
           skip-installing-pulumi-cli: true
 
@@ -322,7 +322,7 @@ jobs:
     with:
       AWS_REGION: us-east-1
       PULUMI_STACK_NAME: test-${{ needs.get-values.outputs.pr-short-num }}
-      PYTHON_VERSION: 3.13.9
+      PYTHON_VERSION: 3.13.18
       PROJECT_DIR: ./infrastructure
       DEPLOY_SCRIPT_MODULE_NAME: infrastructure
       PULUMI_PREVIEW: true
@@ -356,7 +356,7 @@ jobs:
     with:
       AWS_REGION: us-east-1
       PULUMI_STACK_NAME: staging
-      PYTHON_VERSION: 3.13.9
+      PYTHON_VERSION: 3.13.18
       PROJECT_DIR: ./infrastructure
       DEPLOY_SCRIPT_MODULE_NAME: infrastructure
       DEPLOY_SCRIPT_NAME: pulumi_deploy
@@ -389,7 +389,7 @@ jobs:
     with:
       AWS_REGION: us-east-1
       PULUMI_STACK_NAME: prod
-      PYTHON_VERSION: 3.13.9
+      PYTHON_VERSION: 3.13.18
       PROJECT_DIR: ./infrastructure
       DEPLOY_SCRIPT_MODULE_NAME: infrastructure
       PULUMI_PREVIEW: true

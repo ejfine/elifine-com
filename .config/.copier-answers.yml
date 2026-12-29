@@ -20,7 +20,7 @@ node_version: 24.22.1
 pnpm_minimum_release_age_exclude: ''
 pull_from_ecr: false
 python_package_registry: PyPI
-python_version: 3.13.9
+python_version: 3.13.18
 redirect_bare_domain_to_app_domain: true
 repo_name: elifine-com
 repo_names_for_codespaces_read_permissions: ''
